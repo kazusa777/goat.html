@@ -46,8 +46,6 @@
   </main>
   <script>
     (() => {
-      const owner = 'kazusa777';
-      const repo = 'goat.html';
       const search = document.querySelector('#search');
       const list = document.querySelector('#pages');
       const status = document.querySelector('#status');
@@ -94,20 +92,15 @@
 
       async function load() {
         try {
-          const api = `https://api.github.com/repos/${owner}/${encodeURIComponent(repo)}`;
-          const infoResponse = await fetch(api);
-          if (!infoResponse.ok) throw new Error(`GitHub API ${infoResponse.status}`);
-          const info = await infoResponse.json();
-          const treeResponse = await fetch(`${api}/git/trees/${encodeURIComponent(info.default_branch)}?recursive=1`);
-          if (!treeResponse.ok) throw new Error(`GitHub API ${treeResponse.status}`);
-          const tree = await treeResponse.json();
           const script = document.querySelector('script[src*="site-nav.js"]');
           const root = script ? new URL('./', script.src) : new URL('./', location.href);
-          pages = (tree.tree || [])
-            .filter(file => file.type === 'blob' && /\.html?$/i.test(file.path))
-            .map(file => {
-              const filename = file.path.split('/').pop();
-              return { path: file.path, name: names[file.path] || filename.replace(/\.html?$/i, '').replace(/[-_]+/g, ' '), url: new URL(file.path.split('/').map(encodeURIComponent).join('/'), root).href };
+          const response = await fetch(new URL('pages.json', root));
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const paths = await response.json();
+          pages = paths
+            .map(path => {
+              const filename = path.split('/').pop();
+              return { path, name: names[path] || filename.replace(/\.html?$/i, '').replace(/[-_]+/g, ' '), url: new URL(path.split('/').map(encodeURIComponent).join('/'), root).href };
             })
             .sort((a, b) => a.path.localeCompare(b.path, 'zh-Hant'));
           render();
@@ -116,7 +109,7 @@
           list.innerHTML = '';
           const message = document.createElement('div');
           message.className = 'state';
-          message.textContent = `${error.message}；請用 GitHub Pages 網址開啟。`;
+          message.textContent = `${error.message}；請重新整理後再試。`;
           list.append(message);
         }
       }

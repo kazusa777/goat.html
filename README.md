@@ -1,6 +1,6 @@
 # goat.html
 
-**首頁：[Home](https://kazusa777.github.io/goat.html/home.html)**
+**首頁：[Home](https://kazusa777.github.io/goat.html/)**
 
 ## 小工具
 
@@ -26,4 +26,9 @@
 - 首頁會自動列出儲存庫裡的 HTML 網頁，也可以用搜尋框找頁面。
 - 右上角「切換頁面」可以開啟其他網頁。
 - 拖曳右上角的導覽按鈕可以移動整組按鈕；拖曳後會固定位置。也可以按圖釘固定或解除固定，切換頁面後位置會保留。
-- 新增 HTML 並提交後，首頁會自動把它加入清單；GitHub Actions 會替新頁面加入共用導覽。
+- 新增 HTML 並推送到 `main` 後，GitHub Actions 會替新頁面加入共用導覽，然後將網頁和清單一併部署到 GitHub Pages。
+
+
+## 部署
+
+在 GitHub 的 **Settings → Pages** 將 **Source** 設為 **GitHub Actions**。推送到 `main` 會自動執行 **Deploy GitHub Pages**，也可以在 **Actions** 手動執行。部署進度與網站網址可從該次執行記錄查看。

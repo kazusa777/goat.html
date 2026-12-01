@@ -1,8 +1,6 @@
 (() => {
   'use strict';
 
-  const owner = 'kazusa777';
-  const repo = 'goat.html';
   const storageKey = 'goat-nav-state-v1';
   const scriptUrl = document.currentScript?.src || new URL('./site-nav.js', location.href).href;
   const siteRoot = new URL('./', scriptUrl);
@@ -38,7 +36,7 @@
 
   const nav = document.createElement('nav');
   nav.className = 'goat-nav';
-  const isHome = location.pathname.toLowerCase().endsWith('/home.html');
+  const isHome = ['', 'index.html', 'home.html'].some(path => new URL(path, siteRoot).pathname === location.pathname);
   if (isHome) nav.classList.add('goat-nav-home');
   nav.setAttribute('aria-label', '網站導覽');
 
@@ -209,22 +207,17 @@
   const titleFor = path => path.split('/').pop().replace(/\.html?$/i, '').replace(/[-_]+/g, ' ') || path;
   const load = async () => {
     try {
-      const base = `https://api.github.com/repos/${owner}/${encodeURIComponent(repo)}`;
-      const infoResponse = await fetch(base);
-      if (!infoResponse.ok) throw new Error(`GitHub API ${infoResponse.status}`);
-      const info = await infoResponse.json();
-      const treeResponse = await fetch(`${base}/git/trees/${encodeURIComponent(info.default_branch)}?recursive=1`);
-      if (!treeResponse.ok) throw new Error(`GitHub API ${treeResponse.status}`);
-      const tree = await treeResponse.json();
-      const htmlFiles = (tree.tree || []).filter(item => item.type === 'blob' && /\.html?$/i.test(item.path)).sort((a, b) => a.path.localeCompare(b.path));
+      const response = await fetch(new URL('pages.json', siteRoot));
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const htmlFiles = (await response.json()).sort((a, b) => a.localeCompare(b));
       panel.replaceChildren();
       for (const file of htmlFiles) {
         const link = document.createElement('a');
         link.setAttribute('role', 'menuitem');
-        link.href = new URL(file.path.split('/').map(encodeURIComponent).join('/'), siteRoot).href;
-        link.textContent = titleFor(file.path);
+        link.href = new URL(file.split('/').map(encodeURIComponent).join('/'), siteRoot).href;
+        link.textContent = titleFor(file);
         const path = document.createElement('small');
-        path.textContent = file.path;
+        path.textContent = file;
         link.append(path);
         panel.append(link);
       }
