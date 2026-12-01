@@ -1,6 +1,7 @@
 # goat.html
 
 **首頁：[Home](https://kazusa777.github.io/goat.html/)**
+**圖鑑：[圖鑑](https://kazusa777.github.io/seer7/)**
 
 ## 小工具
 
