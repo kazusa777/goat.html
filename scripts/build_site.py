@@ -9,16 +9,18 @@ from pathlib import Path
 def build_site(root: Path) -> None:
     home = root / "home.html"
     navigation = root / "site-nav.js"
-    if not home.is_file() or not navigation.is_file():
-        raise SystemExit("The site requires home.html and site-nav.js.")
+    landing = root / "500.html"
+    if not all(path.is_file() for path in (home, navigation, landing)):
+        raise SystemExit("The site requires 500.html, home.html, and site-nav.js.")
 
     index = root / "index.html"
-    if index.exists():
-        raise SystemExit("index.html is reserved for the generated homepage.")
+    goat = root / "goat.html"
+    if index.exists() or goat.exists():
+        raise SystemExit("index.html and goat.html are reserved for generated pages.")
 
     pages = []
     for page in sorted(root.rglob("*")):
-        if not page.is_file() or page.suffix.lower() not in {".html", ".htm"}:
+        if page == landing or not page.is_file() or page.suffix.lower() not in {".html", ".htm"}:
             continue
 
         pages.append(page.relative_to(root).as_posix())
@@ -34,7 +36,8 @@ def build_site(root: Path) -> None:
 
     manifest = json.dumps(pages, ensure_ascii=False, indent=2)
     (root / "pages.json").write_text(manifest + "\n", encoding="utf-8")
-    shutil.copyfile(home, index)
+    shutil.copyfile(landing, index)
+    shutil.copyfile(home, goat)
     print(f"Prepared {len(pages)} HTML pages.")
 
 

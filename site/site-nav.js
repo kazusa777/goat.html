@@ -36,7 +36,7 @@
 
   const nav = document.createElement('nav');
   nav.className = 'goat-nav';
-  const isHome = ['', 'index.html', 'home.html'].some(path => new URL(path, siteRoot).pathname === location.pathname);
+  const isHome = ['home.html', 'goat.html'].some(path => new URL(path, siteRoot).pathname === location.pathname);
   if (isHome) nav.classList.add('goat-nav-home');
   nav.setAttribute('aria-label', '網站導覽');
 

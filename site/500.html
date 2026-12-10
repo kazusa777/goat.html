@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>500: Internal server error</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-band: #ebebeb;
+      --text-primary: #404040;
+      --text-heading: #333333;
+      --text-secondary: #666666;
+      --text-muted: #999999;
+      --border-color: #e5e5e5;
+      --badge-bg: #e0e0e0;
+      --badge-text: #404040;
+      --accent-blue: #2c7cb0;
+      --cf-blue: #4690c7;
+      --status-ok: #9bca3e;
+      --status-err: #bd2426;
+      --icon-gray: #999999;
+      --icon-gray-dark: #7d7d7d;
+      --icon-cutout: #ffffff;
+      --toast-bg: #2c2c2c;
+      --toast-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header Section */
+    .cf-header {
+      padding: 44px 0 28px;
+    }
+
+    .cf-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .cf-title {
+      font-size: 46px;
+      font-weight: 300;
+      color: var(--text-heading);
+      letter-spacing: -0.8px;
+      line-height: 1.15;
+    }
+
+    .cf-error-badge {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .cf-subtitle {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .inline-link {
+      color: var(--accent-blue);
+      text-decoration: none;
+      background: none;
+      border: none;
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .inline-link:hover {
+      text-decoration: underline;
+    }
+
+    .cf-timestamp {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Status Diagram Band */
+    .cf-status-band {
+      position: relative;
+      background-color: var(--bg-band);
+      box-shadow: inset 0 6px 10px -6px rgba(0, 0, 0, 0.14), inset 0 -6px 10px -6px rgba(0, 0, 0, 0.08);
+      padding: 48px 0 42px;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .status-node {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .node-icon-wrap {
+      position: relative;
+      width: 112px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .node-badge {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    }
+
+    .node-badge.ok {
+      background-color: var(--status-ok);
+    }
+
+    .node-badge.error {
+      background-color: var(--status-err);
+    }
+
+    .node-label {
+      font-size: 13px;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .stealth-link,
+    .stealth-link:hover,
+    .stealth-link:visited,
+    .stealth-link:active,
+    .stealth-link:focus {
+      color: inherit;
+      text-decoration: none;
+      cursor: default;
+      outline: none;
+    }
+
+    .node-name {
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .node-name.cf-name {
+      color: var(--cf-blue);
+    }
+
+    .node-status-text {
+      margin-top: 2px;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .node-status-text.ok {
+      color: var(--status-ok);
+    }
+
+    .node-status-text.error {
+      color: var(--status-err);
+    }
+
+    /* Iconic Upward White Pointer Triangle */
+    .band-pointer {
+      position: absolute;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-bottom: 14px solid var(--bg-page);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    /* Explanation Columns */
+    .cf-details-section {
+      padding: 40px 0 36px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .detail-block h2 {
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--text-heading);
+      margin-bottom: 14px;
+    }
+
+    .detail-block p {
+      font-size: 14px;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .detail-block ul {
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .detail-block li {
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    .cf-footer {
+      padding: 0 0 40px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      border-top: 1px solid var(--border-color);
+      padding-top: 22px;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 10px;
+      text-align: center;
+    }
+
+    .footer-ray-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-heading);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .footer-ray-btn:hover {
+      text-decoration: underline;
+    }
+
+    .footer-link {
+      color: var(--accent-blue);
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 13px;
+      padding: 0;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--toast-bg);
+      color: var(--toast-text);
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .cf-header {
+        padding: 28px 0 22px;
+      }
+
+      .cf-title {
+        font-size: 32px;
+      }
+
+      .status-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .band-pointer {
+        display: none;
+      }
+
+      .details-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="cf-header">
+    <div class="container">
+      <div class="cf-title-row">
+        <h1 class="cf-title" id="errorTitle">Internal server error</h1>
+        <span class="cf-error-badge" id="errorBadge">Error code 500</span>
+      </div>
+      <p class="cf-subtitle" id="errorSubtitle">
+        Visit <button type="button" id="cfVisitBtn" class="inline-link">cloudflare.com</button> for more information.
+      </p>
+      <div class="cf-timestamp" id="timestampText">2026-12-10 08:26:09 UTC</div>
+    </div>
+  </header>
+
+  <!-- 3-Node Status Diagram -->
+  <section class="cf-status-band" id="statusBand" aria-label="Connection status diagram">
+    <div class="container">
+      <div class="status-grid">
+        <!-- Browser -->
+        <div class="status-node" id="nodeBrowser">
+          <div class="node-icon-wrap">
+            <svg width="92" height="68" viewBox="0 0 92 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="84" height="58" rx="6" fill="var(--icon-gray)"></rect>
+              <circle cx="15" cy="13" r="3" fill="var(--icon-cutout)"></circle>
+              <circle cx="24" cy="13" r="3" fill="var(--icon-cutout)"></circle>
+              <circle cx="33" cy="13" r="3" fill="var(--icon-cutout)"></circle>
+              <rect x="11" y="21" width="70" height="33" rx="2" fill="var(--icon-cutout)"></rect>
+            </svg>
+            <span class="node-badge ok" id="browserBadge" aria-label="Working">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+          </div>
+          <span class="node-label"><a href="./goat.html" id="youLink" class="stealth-link">You</a></span>
+          <span class="node-name">Browser</span>
+          <span class="node-status-text ok">Working</span>
+        </div>
+
+        <!-- Cloudflare -->
+        <div class="status-node" id="nodeCloudflare">
+          <div class="node-icon-wrap">
+            <svg width="110" height="72" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M84.5 60H25.5C15.3 60 7 51.7 7 41.5C7 32.1 14 24.3 23.1 23.1C27.2 12.1 37.8 4.5 50 4.5C64.9 4.5 77.2 15.6 79 30C80.8 29.5 82.6 29.2 84.5 29.2C93.6 29.2 101 36.6 101 45.7C101 53.6 93.6 60 84.5 60Z" fill="var(--icon-gray)"></path>
+            </svg>
+            <span class="node-badge error" id="cfBadge" aria-label="Error">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </span>
+          </div>
+          <span class="node-label" id="edgeLocationText">San Francisco</span>
+          <span class="node-name cf-name">Cloudflare</span>
+          <span class="node-status-text error" id="cfStatus">Error</span>
+        </div>
+
+        <!-- Host -->
+        <div class="status-node" id="nodeHost">
+          <div class="node-icon-wrap">
+            <svg width="92" height="68" viewBox="0 0 92 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 8H74L84 38H8L18 8Z" fill="var(--icon-gray)"></path>
+              <rect x="8" y="38" width="76" height="22" rx="4" fill="var(--icon-gray-dark)"></rect>
+              <rect x="8" y="36" width="76" height="6" fill="var(--icon-gray)"></rect>
+              <circle cx="71" cy="49" r="3" fill="var(--icon-cutout)"></circle>
+            </svg>
+            <span class="node-badge ok" id="hostBadge" aria-label="Working">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+          </div>
+          <span class="node-label" id="hostDomainText">https://github.com/</span>
+          <span class="node-name">Host</span>
+          <span class="node-status-text ok" id="hostStatus">Working</span>
+        </div>
+      </div>
+    </div>
+    <div class="band-pointer" id="bandPointer"></div>
+  </section>
+
+  <!-- Explanation Section -->
+  <main class="cf-details-section">
+    <div class="container">
+      <div class="details-grid">
+        <div class="detail-block">
+          <h2>What happened?</h2>
+          <p id="whatHappenedBody">There is an internal server error on Cloudflare's network.</p>
+        </div>
+        <div class="detail-block">
+          <h2>What can I do?</h2>
+          <div id="whatToDoBody">
+            <p>Please try again in a few minutes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="cf-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-meta">
+          <span>Ray ID: <button type="button" id="rayIdBtn" class="footer-ray-btn" title="Copy Ray ID">0647b31965eb4039</button></span>
+          <span>•</span>
+          <span>Your IP: <button type="button" id="revealIpBtn" class="footer-link">Click to reveal</button></span>
+          <span>•</span>
+          <span>Performance &amp; security by <button type="button" id="cfInfoBtn" class="footer-link">Cloudflare</button></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const CONFIG = {
+      code: "500",
+      domain: "example.com",
+      edge: "San Francisco",
+      clientIp: "203.0.113.42"
+    };
+
+    const ERROR_CATALOG = {
+      "500": {
+        title: "Internal server error",
+        cfError: true,
+        hostError: false,
+        cfStatus: "Error",
+        hostStatus: "Working",
+        pointerTarget: "cf",
+        whatHappened: "There is an internal server error on Cloudflare's network.",
+        whatToDo: ["Please try again in a few minutes."]
+      },
+      "522": {
+        title: "Connection timed out",
+        cfError: false,
+        hostError: true,
+        cfStatus: "Working",
+        hostStatus: "Error",
+        pointerTarget: "host",
+        whatHappened: "The initial connection between Cloudflare's network and the origin web server timed out. As a result, the web page can not be displayed.",
+        whatToDo: [
+          "<strong>If you're a visitor of this website:</strong> Please try again in a few minutes.",
+          "<strong>If you're the owner of this website:</strong> Contact your hosting provider letting them know your web server is not completing requests."
+        ]
+      },
+      "520": {
+        title: "Web server is returning an unknown error",
+        cfError: false,
+        hostError: true,
+        cfStatus: "Working",
+        hostStatus: "Error",
+        pointerTarget: "host",
+        whatHappened: "There is an unknown connection issue between Cloudflare and the origin web server. As a result, the web page can not be displayed.",
+        whatToDo: ["Please try again in a few minutes."]
+      },
+      "521": {
+        title: "Web server is down",
+        cfError: false,
+        hostError: true,
+        cfStatus: "Working",
+        hostStatus: "Error",
+        pointerTarget: "host",
+        whatHappened: "The web server is not returning a connection. As a result, the web page is not displaying.",
+        whatToDo: ["Please try again in a few minutes."]
+      },
+      "523": {
+        title: "Origin is unreachable",
+        cfError: false,
+        hostError: true,
+        cfStatus: "Working",
+        hostStatus: "Error",
+        pointerTarget: "host",
+        whatHappened: "Cloudflare was unable to establish a network route to your origin server.",
+        whatToDo: ["Please try again later."]
+      },
+      "524": {
+        title: "A timeout occurred",
+        cfError: false,
+        hostError: true,
+        cfStatus: "Working",
+        hostStatus: "Error",
+        pointerTarget: "host",
+        whatHappened: "Cloudflare was able to complete a TCP connection to the origin server, but the origin did not reply with an HTTP response within 100 seconds.",
+        whatToDo: ["Please try again in a few minutes."]
+      },
+      "525": {
+        title: "SSL handshake failed",
+        cfError: false,
+        hostError: true,
+        cfStatus: "Working",
+        hostStatus: "Error",
+        pointerTarget: "host",
+        whatHappened: "Cloudflare is unable to establish an SSL connection to the origin server because the SSL/TLS handshake failed.",
+        whatToDo: ["Please try again later."]
+      },
+      "526": {
+        title: "Invalid SSL certificate",
+        cfError: false,
+        hostError: true,
+        cfStatus: "Working",
+        hostStatus: "Error",
+        pointerTarget: "host",
+        whatHappened: "Cloudflare could not validate the SSL certificate on the origin web server.",
+        whatToDo: ["Please try again later."]
+      },
+      "502": {
+        title: "Bad gateway",
+        cfError: false,
+        hostError: true,
+        cfStatus: "Working",
+        hostStatus: "Error",
+        pointerTarget: "host",
+        whatHappened: "The web server reported a bad gateway error.",
+        whatToDo: ["Please try again in a few minutes."]
+      },
+      "200": {
+        title: "Web server is working",
+        cfError: false,
+        hostError: false,
+        cfStatus: "Working",
+        hostStatus: "Working",
+        pointerTarget: "host",
+        whatHappened: "This site is still working. And it looks great.",
+        whatToDo: ["No action needed."]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const activeCode = ERROR_CATALOG[params.get("code")] ? params.get("code") : CONFIG.code;
+    const activeDomain = params.get("domain") || CONFIG.domain;
+    const activeEdge = params.get("edge") || CONFIG.edge;
+
+    const state = {
+      rayId: generateRayId(),
+      ipRevealed: false
+    };
+
+    const els = {
+      errorTitle: document.getElementById("errorTitle"),
+      errorBadge: document.getElementById("errorBadge"),
+      timestampText: document.getElementById("timestampText"),
+      statusBand: document.getElementById("statusBand"),
+      nodeCloudflare: document.getElementById("nodeCloudflare"),
+      nodeHost: document.getElementById("nodeHost"),
+      bandPointer: document.getElementById("bandPointer"),
+      edgeLocationText: document.getElementById("edgeLocationText"),
+      cfBadge: document.getElementById("cfBadge"),
+      cfStatus: document.getElementById("cfStatus"),
+      hostDomainText: document.getElementById("hostDomainText"),
+      hostBadge: document.getElementById("hostBadge"),
+      hostStatus: document.getElementById("hostStatus"),
+      whatHappenedBody: document.getElementById("whatHappenedBody"),
+      whatToDoBody: document.getElementById("whatToDoBody"),
+      rayIdBtn: document.getElementById("rayIdBtn"),
+      revealIpBtn: document.getElementById("revealIpBtn"),
+      cfVisitBtn: document.getElementById("cfVisitBtn"),
+      cfInfoBtn: document.getElementById("cfInfoBtn"),
+      toast: document.getElementById("toast")
+    };
+
+    const OK_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const ERR_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+    let toastTimer = null;
+
+    function generateRayId() {
+      const hex = "0123456789abcdef";
+      let out = "";
+      for (let i = 0; i < 16; i++) {
+        out += hex[Math.floor(Math.random() * 16)];
+      }
+      return out;
+    }
+
+    function formatUtcNow() {
+      return new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+    }
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2400);
+    }
+
+    function setBadgeState(badgeEl, statusEl, isError, text) {
+      badgeEl.className = "node-badge " + (isError ? "error" : "ok");
+      badgeEl.innerHTML = isError ? ERR_ICON : OK_ICON;
+      statusEl.className = "node-status-text " + (isError ? "error" : "ok");
+      statusEl.textContent = text;
+    }
+
+    function positionPointer(targetKey) {
+      const targetEl = targetKey === "cf" ? els.nodeCloudflare : els.nodeHost;
+      const bandRect = els.statusBand.getBoundingClientRect();
+      const nodeRect = targetEl.getBoundingClientRect();
+      if (bandRect.width > 0) {
+        els.bandPointer.style.left = `${nodeRect.left - bandRect.left + nodeRect.width / 2}px`;
+      }
+    }
+
+    function render() {
+      const entry = ERROR_CATALOG[activeCode];
+      document.title = `${activeCode}: ${entry.title}`;
+      els.errorTitle.textContent = entry.title;
+      els.errorBadge.textContent = `Error code ${activeCode}`;
+      els.timestampText.textContent = formatUtcNow();
+
+      els.edgeLocationText.textContent = activeEdge;
+      setBadgeState(els.cfBadge, els.cfStatus, entry.cfError, entry.cfStatus);
+
+      els.hostDomainText.textContent = activeDomain;
+      setBadgeState(els.hostBadge, els.hostStatus, entry.hostError, entry.hostStatus);
+
+      els.whatHappenedBody.textContent = entry.whatHappened;
+      els.whatToDoBody.innerHTML = entry.whatToDo.length === 1
+        ? `<p>${entry.whatToDo[0]}</p>`
+        : `<ul>${entry.whatToDo.map(item => `<li>${item}</li>`).join("")}</ul>`;
+
+      els.rayIdBtn.textContent = state.rayId;
+      els.revealIpBtn.textContent = state.ipRevealed ? CONFIG.clientIp : "Click to reveal";
+
+      requestAnimationFrame(() => positionPointer(entry.pointerTarget));
+    }
+
+    els.revealIpBtn.addEventListener("click", () => {
+      state.ipRevealed = !state.ipRevealed;
+      els.revealIpBtn.textContent = state.ipRevealed ? CONFIG.clientIp : "Click to reveal";
+    });
+
+    els.rayIdBtn.addEventListener("click", () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(state.rayId)
+          .then(() => showToast("Ray ID copied to clipboard!"))
+          .catch(() => fallbackCopy(state.rayId));
+      } else {
+        fallbackCopy(state.rayId);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Ray ID copied to clipboard!");
+      } catch (err) {
+        showToast(text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    els.cfVisitBtn.addEventListener("click", () => {
+      showToast("Cloudflare provides performance, CDN, and security protection for this domain.");
+    });
+
+    els.cfInfoBtn.addEventListener("click", () => {
+      showToast("Cloudflare provides performance, CDN, and security protection for this domain.");
+    });
+
+    window.addEventListener("resize", () => {
+      positionPointer(ERROR_CATALOG[activeCode].pointerTarget);
+    });
+
+    render();
+    setInterval(() => {
+      els.timestampText.textContent = formatUtcNow();
+    }, 1000);
+  </script>
+
+
+</body>
+</html>
