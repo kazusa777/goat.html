@@ -1,0 +1,72 @@
+html:root {
+  color-scheme:light;
+  --paper:#f4f5f7; --panel:white; --text:#222e42; --muted:#52627a; --line:#d4dae4;
+  --accent:#2756a3; --gold:#995318; --danger:#ad3141;
+  --cyan:var(--accent); --blue:var(--accent); --bg:var(--paper);
+}
+html[data-theme=dark] {
+  color-scheme:dark;
+  --paper:#101724; --panel:#192334; --text:#edf2fa; --muted:#acbbd1; --line:#35455c;
+  --accent:#93baff; --gold:#ffca84; --danger:#ff9da8;
+}
+html:has(.v2){--accent:light-dark(#087064,#60dfcc)}
+html:has(.app){--accent:light-dark(#6441ad,#c6afff)}
+html[data-theme=lilac] {
+  --paper:#faeffb; --panel:#fffaff; --text:#42294f; --muted:#72577e; --line:#e4cce9;
+  --accent:#853582; --gold:#9b4265; --danger:#b02050;
+}
+html[data-theme=lilac] body {
+  background:linear-gradient(120deg,#ffeff6,#f1e8ff) fixed;
+}
+html[data-theme=lilac] .filters button[aria-pressed=true]{background:var(--accent)}
+html:root,html body {background:var(--paper);color:var(--text)}
+html body {font-family:"Segoe UI","Microsoft JhengHei",sans-serif;padding-bottom:96px}
+main header {border-bottom:1px solid var(--line);padding-bottom:22px}
+main h1 {font:500 clamp(28px,4vw,46px)/1.25 Georgia,"Noto Serif TC","PMingLiU",serif;margin:10px 0;letter-spacing:.035em}
+main .eyebrow,.kicker {font:600 12px/1.6 Consolas,monospace;letter-spacing:.16em;color:var(--accent)}
+:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+main :is(.card,.transport,.video-card) {background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px #182f5208}
+.wrap .result,.wrap .pill,.side-mark,.button.mute[aria-pressed=true] {background:color-mix(in srgb,var(--accent) 7%,var(--panel));border-color:var(--line);color:var(--accent)}
+.wrap .result strong {font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-size:clamp(18px,1.5vw,24px)}
+.wrap .grid,.wrap .results {grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr))}
+.wrap :is(input,select,button){min-width:0;accent-color:var(--accent)}
+.wrap .rate-form button,.app .button.play {background:var(--accent);color:var(--panel);border-color:var(--accent)}
+.wrap button:hover,.app .button:hover {filter:brightness(.92)}
+.app .button:not(.play):not([aria-pressed=true]) {background:var(--paper);border-color:var(--line);color:var(--text)}
+.app :is(.local-badge,.help,.brightness-row label){color:var(--muted)}
+.app :is(.side-title,.time){color:var(--text)}
+.app :is(.sync-status span,.brightness-row output){color:var(--accent)}
+.app .screen {color:#eee}
+.app #brightness-sync[aria-pressed=true]{color:var(--accent);background:var(--paper);border-color:var(--accent)}
+@media(min-width:980px){
+  .app{padding-inline:72px}
+  .wrap{padding-inline:52px}
+}
+@media(max-width:979px){
+  .app .brightness-head{padding-right:50px}
+}
+@media(max-width:650px){
+  .wrap .card{padding:14px}
+  .wrap .rate-form{grid-template-columns:1fr 1fr}
+  .app .card-head{flex-wrap:wrap}
+  .app .file-name{max-width:65vw}
+  .app .brightness-head,.app .brightness-title{flex-wrap:wrap}
+}
+.directory * {box-sizing:border-box}
+.directory {margin:0}
+.directory main {max-width:1190px;margin:auto;padding:clamp(32px,6vw,84px) 5% 0}
+.directory header,.toolbar,.page-card footer {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.directory h1 {margin-bottom:0}
+.toolbar {padding:22px 0;color:var(--muted);font-size:14px}
+.filters {display:flex;gap:6px;flex-wrap:wrap}
+.filters button,#search {font:inherit;color:var(--text);background:var(--panel);padding:10px 16px;border:1px solid var(--line);border-radius:24px}
+.filters button{cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--text);color:var(--paper)}
+#search {width:min(100%,340px);font-size:16px;padding:13px 20px;border-radius:12px}
+.directory .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:16px}
+.page-card{display:flex;flex-direction:column;gap:16px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.page-card:hover{border-color:var(--accent);box-shadow:0 6px 20px #20365810}
+.page-card footer{order:-1;color:var(--accent);font:600 13px Consolas,monospace}
+.page-card footer:after{content:"↗";font:20px sans-serif}
+.page-title{font-size:20px;line-height:1.45;font-weight:600}
+.page-path{margin-top:auto;overflow-wrap:anywhere;color:var(--muted);font:13px/1.6 Consolas,monospace}

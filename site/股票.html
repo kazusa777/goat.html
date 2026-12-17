@@ -22,6 +22,19 @@
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
+    .quote-picker { display:inline-flex; align-items:center; gap:6px; min-width:0; max-width:100%; padding:6px 12px; font-size:14px; line-height:20px; border-radius:8px; box-shadow:0 1px 2px #0000000d }
+    .quote-picker,.quote-list { background:#fff; border:1px solid #e2e8f0; color:#334155 }
+    .quote-picker > span { flex:1; text-align:left; overflow-wrap:anywhere }
+    .quote-picker svg,.quote-list svg { width:16px; height:16px; flex:none; color:#64748b }
+    .quote-picker svg:last-child { width:14px; color:#94a3b8 }
+    .quote-list { position:fixed; inset:auto; margin:0; padding:4px 0; border-radius:12px; box-shadow:0 10px 18px -5px #0f172a22; width:max-content; max-width:calc(100vw - 16px); overflow-y:auto }
+    .quote-list button { display:flex; align-items:center; gap:10px; padding:8px 12px; font-size:14px; line-height:20px; width:100%; text-align:left }
+    .quote-list [aria-selected=true] { font-weight:600; color:#0f172a; background:#f4f7fa }
+    .quote-list [aria-selected=true] svg { color:#0ea5e9 }
+    .quote-picker:hover,.quote-list button:hover,.quote-list button:focus-visible { background:#f1f5f9 }
+    .dark .quote-picker,.dark .quote-list { background:#1e293b; border-color:#334155; color:#e2e8f0 }
+    .dark .quote-list button:is(:hover,:focus-visible,[aria-selected=true]),.dark .quote-picker:hover { background:#334155; color:white }
+    @media(max-width:639px){.quote-picker,.quote-list button{font-size:12px}}
   </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen antialiased transition-colors duration-200">
@@ -39,10 +52,10 @@
           <p class="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-1">
             <span class="inline-flex items-center gap-1.5">
               <span id="live-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span id="quote-timestamp-text">收盤報價基準：2026-12-01 13:30 (UTC+8)</span>
+              <span id="quote-timestamp-text">尚未更新行情，顯示本機資料</span>
             </span>
             <span id="worker-status-badge" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 font-medium">
-              Worker 已連結
+              Worker 已設定
             </span>
           </p>
         </div>
@@ -95,14 +108,7 @@
             </button>
           </div>
 
-          <div class="relative">
-            <select id="sort-select" aria-label="排序方式" class="appearance-none bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium rounded-lg pl-3 pr-8 py-1.5 shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-400">
-              <option value="default">預設順序</option>
-              <option value="changeDesc">漲幅由高到低</option>
-              <option value="changeAsc">跌幅由深到淺</option>
-            </select>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          </div>
+
 
           <!-- Chart Type Dropdown -->
           <div class="relative" id="chart-type-dropdown">
@@ -271,7 +277,27 @@
       <!-- Stock Cards Grid -->
       <main class="mt-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <h2 id="section-title" class="text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-100">納入追蹤標的（共 3 檔）</h2>
+          <h2 id="section-title" class="text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-100">納入追蹤標的</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="stock-filter" aria-label="篩選追蹤標的" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm rounded-lg px-3 py-1.5">
+              <option value="all">全部標的</option>
+              <option value="tw">台股</option>
+              <option value="us">美股</option>
+              <option value="stock">股票</option>
+              <option value="etf">ETF</option>
+              <option value="held">持有中</option>
+            </select>
+          <div class="relative">
+            <select id="sort-select" aria-label="排序方式" class="appearance-none bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium rounded-lg pl-3 pr-8 py-1.5 shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-400">
+              <option value="default">預設順序</option>
+              <option value="changeDesc">漲幅由高到低</option>
+              <option value="changeAsc">跌幅由深到淺</option>
+              <option value="symbol">代號排序</option>
+              <option value="price">股價由高到低</option>
+            </select>
+
+          </div>
+          </div>
           <span id="timeframe-hint" class="text-xs text-slate-500 dark:text-slate-400">顯示：今日收盤漲跌（圖表為近 1 個月走勢）</span>
         </div>
         <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
@@ -593,8 +619,13 @@
         </div>
         <div class="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3.5 py-2.5 border border-slate-200 dark:border-slate-700">
           <div>
-            <p class="text-xs font-semibold text-slate-800 dark:text-slate-200">每 60 秒自動輪詢更新報價</p>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">開啟後會在背景定時向 Worker 抓取最新價格</p>
+            <p class="text-xs font-semibold text-slate-800 dark:text-slate-200">自動更新報價</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400"><label for="refresh-seconds">更新間隔</label>
+              <select id="refresh-seconds" class="ml-2 rounded border px-2 py-1 text-sm bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+                <option value="5">5 秒</option><option value="10">10 秒</option>
+                <option value="15">15 秒</option><option value="30">30 秒</option>
+                <option value="60" selected>60 秒</option>
+              </select></p>
           </div>
           <input type="checkbox" id="input-auto-refresh" class="w-4 h-4 accent-slate-900 dark:accent-slate-100 cursor-pointer" />
         </div>
@@ -666,7 +697,7 @@
         data[sym] = {
           success: true,
           price: meta.regularMarketPrice ?? history[history.length - 1],
-          prevClose: meta.chartPreviousClose ?? meta.previousClose ?? history[history.length - 2],
+          prevClose: history[history.length - 2] ?? meta.previousClose ?? null,
           dayHigh: meta.regularMarketDayHigh ?? null,
           dayLow: meta.regularMarketDayLow ?? null,
           w52High: meta.fiftyTwoWeekHigh ?? null,
@@ -803,6 +834,21 @@
       }
     ];
 
+    const extraStocks = [
+      ['2454', '聯發科', '半導體'],
+      ['0056', '元大高股息', 'ETF'],
+      ['00631L', '元大台灣50正2', '槓桿 ETF'],
+      ['00878', '國泰永續高股息', 'ETF'],
+      ['00919', '群益台灣精選高息', 'ETF'],
+      ['00929', '復華台灣科技優息', 'ETF'],
+      ['00981A', '主動統一台股增長', '主動式 ETF'],
+      ['6428', '淘米', '上櫃股票']
+    ].map(([symbol, name, sector]) => ({
+      symbol, name, sector, isCustom: false, price: null, shares: 0, costPrice: null
+    }));
+    DEFAULT_STOCKS.unshift(extraStocks[0]);
+    DEFAULT_STOCKS.push(...extraStocks.slice(1));
+
     const STORAGE_KEY = 'tw_stock_dashboard_holdings_v1';
     const THEME_KEY = 'tw_stock_dashboard_theme_v1';
     const WORKER_KEY = 'tw_stock_dashboard_worker_v1';
@@ -812,24 +858,24 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            const bySymbol = new Map(parsed.map((x) => [x.symbol, x]));
+          if (Array.isArray(parsed)) {
+            const upgrade = !localStorage.getItem(STORAGE_KEY + '_expanded');
             const merged = [];
-            DEFAULT_STOCKS.forEach((def) => {
-              const saved = bySymbol.get(def.symbol);
+            const remaining = new Set(parsed);
+            for (const def of DEFAULT_STOCKS) {
+              const saved = parsed.find(x => toYahooSymbol(x.symbol) === toYahooSymbol(def.symbol));
               if (saved) {
-                merged.push({
-                  ...def,
-                  sector: saved.sector || def.sector,
-                  shares: Number(saved.shares) || 0,
-                  costPrice: saved.costPrice ?? null
-                });
-                bySymbol.delete(def.symbol);
+                merged.push({ ...def, ...saved });
+                remaining.delete(saved);
+              } else if (upgrade && extraStocks.includes(def)) {
+                merged.push({ ...def });
               }
-            });
-            parsed.forEach((x) => {
-              if (x.isCustom && bySymbol.has(x.symbol)) merged.push(x);
-            });
+            }
+            merged.push(...remaining);
+            if (upgrade) {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+              localStorage.setItem(STORAGE_KEY + '_expanded', '1');
+            }
             return merged;
           }
         }
@@ -838,7 +884,8 @@
     }
 
     function saveStocks() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.stocks)); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.stocks));
+        localStorage.setItem(STORAGE_KEY + '_expanded', '1'); } catch (e) {}
     }
 
     function loadTheme() {
@@ -858,7 +905,7 @@
         const raw = localStorage.getItem(WORKER_KEY);
         if (raw) return JSON.parse(raw);
       } catch (e) {}
-      return { url1: '', url2: '', autoRefresh: false };
+      return { url1: 'https://morning-star-e571.lolikazusa.workers.dev', url2: '', autoRefresh: true };
     }
 
     function saveWorkerConfig(cfg) {
@@ -880,9 +927,15 @@
     let portfolioChart = null;
     let toastTimer = null;
     let autoRefreshTimer = null;
+    function refreshSeconds() {
+      const seconds = Number(state.worker.seconds);
+      return [5, 10, 15, 30, 60].includes(seconds) ? seconds : 60;
+    }
+    let nextRefreshAt = 0;
 
     function toYahooSymbol(sym) {
       const clean = sym.trim().toUpperCase();
+      if (clean === '6428') return '6428.TWO';
       if (clean.includes('.')) return clean;
       if (/^\d{4,6}[A-Z]?$/.test(clean)) return `${clean}.TW`;
       return clean;
@@ -893,14 +946,14 @@
         if (s.price != null && s.prevClose != null && tf === 'today') {
           const change = s.price - s.prevClose;
           const pct = s.prevClose > 0 ? (change / s.prevClose) * 100 : 0;
-          return { change, pct, periodLabel: '較昨收' };
+          return { change, pct, periodLabel: s.referenceDate ? '較 ' + s.referenceDate + ' 收盤' : '較昨收' };
         }
         return { change: null, pct: null, periodLabel: '自訂' };
       }
       if (tf === 'today') {
         const change = s.price - s.prevClose;
         const pct = s.prevClose > 0 ? (change / s.prevClose) * 100 : 0;
-        return { change, pct, periodLabel: '較昨收' };
+        return { change, pct, periodLabel: s.referenceDate ? '較 ' + s.referenceDate + ' 收盤' : '較昨收' };
       }
       const startIdx = getRangeStartIdx(s.history6m.length, tf);
       const base = s.history6m[startIdx];
@@ -976,7 +1029,19 @@
     }
 
     function getSortedStocks() {
-      const list = [...state.stocks];
+      const filter = document.getElementById('stock-filter').value;
+      const list = state.stocks.filter(s => {
+        const ticker = toYahooSymbol(s.symbol);
+        if (filter === 'tw') return /\.(TW|TWO)$/.test(ticker);
+        if (filter === 'us') return /^[A-Z]{1,6}(?:[-.][AB])?$/.test(ticker);
+        const etf = /^00/.test(s.symbol) || /ETF/i.test(s.sector || '');
+        if (filter === 'held') return Number(s.shares) > 0;
+        if (filter === 'etf') return etf;
+        if (filter === 'stock') return !etf;
+        return true;
+      });
+      if (state.sortBy === 'symbol') list.sort((a,b) => a.symbol.localeCompare(b.symbol));
+      if (state.sortBy === 'price') list.sort((a,b) => (b.price ?? -1) - (a.price ?? -1));
       if (state.sortBy === 'changeDesc') {
         list.sort((a, b) => (getStockMetricsForTimeframe(b, state.timeframe).pct ?? -Infinity) - (getStockMetricsForTimeframe(a, state.timeframe).pct ?? -Infinity));
       } else if (state.sortBy === 'changeAsc') {
@@ -1309,13 +1374,13 @@
       for (const k in chartInstances) delete chartInstances[k];
 
       const stocks = getSortedStocks();
-      document.getElementById('section-title').textContent = `納入追蹤標的（共 ${stocks.length} 檔）`;
+      document.getElementById('section-title').textContent = `納入追蹤標的（共 ${state.stocks.length} 檔）${stocks.length === state.stocks.length ? "" : " · 顯示 " + stocks.length + " 檔"}`;
 
       if (stocks.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center">
-            <p class="text-slate-600 dark:text-slate-300 font-medium">目前尚未納入任何股票標的</p>
-            <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">點擊右上角「新增庫存」即可加入自訂持股。</p>
+            <p class="text-slate-600 dark:text-slate-300 font-medium">${state.stocks.length ? "沒有符合篩選條件的標的" : "目前尚未納入任何股票標的"}</p>
+            <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">請調整篩選條件或點擊「新增庫存」。</p>
           </div>
         `;
         renderPortfolioSummaryAndChart();
@@ -1516,13 +1581,16 @@
       document.getElementById('color-mode-label').textContent =
         state.colorMode === 'tw' ? '台股配色（紅漲綠跌）' : '國際配色（綠漲紅跌）';
 
+      updateWorkerBadge();
+    }
+
+    function updateWorkerBadge() {
       const badge = document.getElementById('worker-status-badge');
-      if (state.worker.url1) {
-        badge.classList.remove('hidden');
-        badge.textContent = state.worker.autoRefresh ? 'Worker 已連結（60s 自動）' : 'Worker 已連結';
-      } else {
-        badge.classList.add('hidden');
-      }
+      badge.classList.toggle('hidden', !(state.worker.url1 || state.worker.url2));
+      const seconds = Math.max(0, Math.ceil((nextRefreshAt - Date.now()) / 1000));
+      badge.textContent = state.worker.autoRefresh && nextRefreshAt
+        ? `Worker 已設定（${seconds}s 後自動更新）`
+        : 'Worker 已設定';
     }
 
     // ================= CLOUDFLARE WORKER LIVE QUOTES =================
@@ -1535,7 +1603,7 @@
         const res = await fetch(reqUrl, { cache: 'no-store', signal: controller.signal });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
-        if (!json || !json.data) throw new Error('回傳格式不正確');
+        if (!json?.data || !yahooSymbols.some(sym => json.data[sym]?.success && Number.isFinite(json.data[sym].price))) throw new Error('回傳格式不正確');
         return json;
       } finally {
         clearTimeout(timeoutId);
@@ -1543,6 +1611,7 @@
     }
 
     async function fetchLiveQuotes(silent = false) {
+      syncAutoRefreshTimer();
       const url1 = (state.worker.url1 || '').trim();
       const url2 = (state.worker.url2 || '').trim();
       if (!url1 && !url2) {
@@ -1572,6 +1641,7 @@
       if (refreshIcon) refreshIcon.classList.remove('animate-spin');
 
       if (!payload) {
+        document.getElementById('live-status-dot').classList.remove('animate-pulse');
         document.getElementById('worker-error-text').textContent = `即時報價更新失敗：${lastErr ? lastErr.message : '無法連線至 Worker'}，目前顯示備援資料。`;
         errBanner.classList.remove('hidden');
         return;
@@ -1583,7 +1653,11 @@
         const item = payload.data[ySym];
         if (item && item.success && typeof item.price === 'number') {
           s.price = item.price;
-          if (typeof item.prevClose === 'number') s.prevClose = item.prevClose;
+          // The proxy's chartPreviousClose can refer to the start of the six-month range.
+          const n = item.history?.length || 0;
+          const reference = n >= 2 && item.dates?.length === n && Number.isFinite(item.history[n-2]);
+          s.prevClose = reference ? item.history[n-2] : item.prevClose;
+          s.referenceDate = reference && /^\d{2}\/\d{2}$/.test(item.dates[n-2]) ? item.dates[n-2] : '';
           if (typeof item.dayHigh === 'number') s.dayHigh = item.dayHigh;
           if (typeof item.dayLow === 'number') s.dayLow = item.dayLow;
           if (typeof item.w52High === 'number') s.w52High = item.w52High;
@@ -1601,10 +1675,13 @@
       });
 
       if (updatedCount > 0) {
-        const now = new Date();
-        const pad = (n) => String(n).padStart(2, '0');
-        const tsStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-        document.getElementById('quote-timestamp-text').textContent = `即時報價更新：${tsStr} (UTC+8)`;
+        const retrieved = new Date().toLocaleString('zh-TW', {timeZone:'Asia/Taipei',hour12:false});
+        document.getElementById('quote-timestamp-text').textContent =
+          `資料取得時間：${retrieved}（台北） · 已更新 ${updatedCount}/${state.stocks.length} 檔 · 行情可能延遲`;
+        if (updatedCount < state.stocks.length) {
+          document.getElementById('worker-error-text').textContent = '部分標的未取得行情，保留上次資料。';
+          errBanner.classList.remove('hidden');
+        }
         document.getElementById('live-status-dot').classList.add('animate-pulse');
         saveStocks();
         renderCards();
@@ -1615,13 +1692,16 @@
     }
 
     function syncAutoRefreshTimer() {
-      if (autoRefreshTimer) {
-        clearInterval(autoRefreshTimer);
-        autoRefreshTimer = null;
-      }
+      clearInterval(autoRefreshTimer);
+      nextRefreshAt = 0;
       if (state.worker.autoRefresh && (state.worker.url1 || state.worker.url2)) {
-        autoRefreshTimer = setInterval(() => fetchLiveQuotes(true), 60000);
+        nextRefreshAt = Date.now() + refreshSeconds() * 1000;
+        autoRefreshTimer = setInterval(() => {
+          if (Date.now() >= nextRefreshAt) fetchLiveQuotes(true);
+          else updateWorkerBadge();
+        }, 1000);
       }
+      updateWorkerBadge();
     }
 
     // Worker Modal logic
@@ -1629,6 +1709,8 @@
     function openWorkerModal() {
       document.getElementById('input-worker-url').value = state.worker.url1 || '';
       document.getElementById('input-worker-url2').value = state.worker.url2 || '';
+      document.getElementById('refresh-seconds').value = refreshSeconds();
+      syncPicker('refresh-seconds');
       document.getElementById('input-auto-refresh').checked = !!state.worker.autoRefresh;
       workerModal.classList.remove('hidden');
     }
@@ -1650,15 +1732,16 @@
       state.worker = {
         url1: document.getElementById('input-worker-url').value.trim(),
         url2: document.getElementById('input-worker-url2').value.trim(),
+        seconds: Number(document.getElementById('refresh-seconds').value),
         autoRefresh: document.getElementById('input-auto-refresh').checked
       };
       saveWorkerConfig(state.worker);
       updateControlsUI();
-      syncAutoRefreshTimer();
       closeWorkerModal();
       if (state.worker.url1 || state.worker.url2) {
         fetchLiveQuotes(false);
       } else {
+        syncAutoRefreshTimer();
         showToast('已清除 Worker 設定');
       }
     });
@@ -1843,6 +1926,7 @@
       if (!s) return;
       const isEtf = s.symbol === '0050' || (s.sector && s.sector.toUpperCase().includes('ETF'));
       document.getElementById('calc-type').value = isEtf ? 'etf' : 'stock';
+      syncPicker('calc-type');
       document.getElementById('calc-stock-name').value = `${s.name} (${s.symbol})`;
       const refBuy = s.costPrice && Number(s.costPrice) > 0 ? Number(s.costPrice) : (Number(s.price) || 100);
       const refSell = Number(s.price) || refBuy;
@@ -2054,7 +2138,7 @@
       }
 
       if (mode === 'add') {
-        if (state.stocks.some((s) => s.symbol === symbol)) {
+        if (state.stocks.some((s) => toYahooSymbol(s.symbol) === toYahooSymbol(symbol))) {
           errBox.textContent = `代號 ${symbol} 已存在於儀表板中，請直接點選卡片上的編輯圖示更新庫存。`;
           errBox.classList.remove('hidden');
           return;
@@ -2190,17 +2274,124 @@
       }
     });
 
+    document.getElementById('stock-filter').addEventListener('change', renderCards);
     document.getElementById('sort-select').addEventListener('change', (e) => {
       state.sortBy = e.target.value;
       renderCards();
     });
+
+    // Keep the original form controls as the source of truth.
+    const pickerSync = new Map();
+    function syncPicker(id) { pickerSync.get(id)?.(); }
+
+    function setupPicker(id, label, icons) {
+      if (!('showPopover' in HTMLElement.prototype)) return;
+      const select = document.getElementById(id);
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.id = id + '-trigger';
+      trigger.className = 'quote-picker';
+      if (id.startsWith('calc-')) trigger.style.width = '100%';
+      const list = document.createElement('div');
+      list.id = id + '-list';
+      list.popover = 'auto';
+      list.className = 'quote-list';
+      list.setAttribute('role','listbox');
+      list.setAttribute('aria-label',label);
+      trigger.setAttribute('aria-haspopup','listbox');
+      trigger.setAttribute('aria-controls',list.id);
+      trigger.setAttribute('aria-expanded','false');
+      select.hidden = true;
+      select.after(trigger, list);
+      for (const el of select.labels) el.htmlFor = trigger.id;
+
+      function icon(name) {
+        const el = document.createElement('i');
+        el.dataset.lucide = name;
+        el.setAttribute('aria-hidden','true');
+        return el;
+      }
+      const rows = Array.from(select.options, (option, index) => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.tabIndex = -1;
+        row.setAttribute('role','option');
+        row.onclick = () => {
+          select.selectedIndex = index;
+          list.hidePopover();
+          trigger.focus({preventScroll:true});
+          select.dispatchEvent(new Event('change',{bubbles:true}));
+        };
+        list.append(row);
+        return row;
+      });
+      function sync() {
+        const index = select.selectedIndex;
+        const text = select.options[index].text;
+        const span = document.createElement('span');
+        span.textContent = text;
+        trigger.replaceChildren(icon(icons[index]),span,icon('chevron-down'));
+        trigger.setAttribute('aria-label',label+'，'+text);
+        rows.forEach((row,i) => {
+          row.setAttribute('aria-selected',i===index);
+          row.replaceChildren(icon(i===index?'check':icons[i]),select.options[i].text);
+        });
+        window.lucide?.createIcons();
+      }
+      pickerSync.set(id,sync);
+      select.addEventListener('change',sync);
+      sync();
+      function position() {
+        const r = trigger.getBoundingClientRect();
+        const below = innerHeight - r.bottom - 14;
+        const up = below < list.scrollHeight && r.top > below;
+        list.style.minWidth = Math.max(144,r.width)+'px';
+        list.style.maxHeight = Math.max(48,up?r.top-14:below)+'px';
+        list.style.left = Math.max(8,Math.min(r.right-list.offsetWidth,innerWidth-list.offsetWidth-8))+'px';
+        list.style.top = (up?r.top-list.offsetHeight-6:r.bottom+6)+'px';
+      }
+      trigger.popoverTargetElement = list;
+      list.addEventListener('beforetoggle',e=>{
+        const open = e.newState==='open';
+        trigger.setAttribute('aria-expanded',open);
+        if (!open) {
+          window.removeEventListener('resize',position);
+          document.removeEventListener('scroll',position,true);
+        }
+      });
+      list.addEventListener('toggle',()=>{
+        if (!list.matches(':popover-open')) return;
+        position();
+        window.addEventListener('resize',position);
+        document.addEventListener('scroll',position,true);
+        rows[select.selectedIndex].focus({preventScroll:true});
+      });
+      trigger.onkeydown = e=>{
+        if (['ArrowDown','ArrowUp'].includes(e.key)) {
+          e.preventDefault();
+          list.showPopover();
+        }
+      };
+      list.onkeydown = e=>{
+        const i = rows.indexOf(document.activeElement);
+        const next = {ArrowDown:i+1,ArrowUp:i-1,Home:0,End:rows.length-1}[e.key];
+        if (next !== undefined) {
+          e.preventDefault();
+          rows[(next+rows.length)%rows.length].focus();
+        } else if (e.key==='Tab') list.hidePopover();
+      };
+    }
+    setupPicker('stock-filter','篩選追蹤標的',['layers','map-pin','globe','building-2','pie-chart','wallet']);
+    setupPicker('sort-select','排序方式',['list','trending-up','trending-down','hash','arrow-down-wide-narrow']);
+    setupPicker('refresh-seconds','更新間隔',Array(5).fill('timer'));
+    setupPicker('calc-type','交易類型',['building-2','repeat','pie-chart']);
+    setupPicker('calc-discount','手續費折扣',Array(6).fill('percent'));
 
     applyTheme();
     updateControlsUI();
     updateChartTypeMenuUI();
     renderCards();
     renderCalculator();
-    syncAutoRefreshTimer();
     if (state.worker.url1 || state.worker.url2) {
       fetchLiveQuotes(true);
     }
