@@ -798,8 +798,8 @@
           411, 399.5, 360, 343.5, 383, 394, 379.5, 377, 329, 325,
           293.5, 264.5, 309, 278.5, 306, 308, 369
         ],
-        shares: 0,
-        costPrice: null
+        shares: 1000,
+        costPrice: 363
       },
       {
         symbol: '0050',
@@ -853,6 +853,7 @@
     const THEME_KEY = 'tw_stock_dashboard_theme_v1';
     const WORKER_KEY = 'tw_stock_dashboard_worker_v1';
 
+    const SEED_KEY = STORAGE_KEY + '_2408_v1';
     function loadStocks() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -872,8 +873,16 @@
               }
             }
             merged.push(...remaining);
-            if (upgrade) {
+            // Earlier quote refreshes cached zero holdings even for untouched portfolios.
+            const firstVisit = !localStorage.getItem(SEED_KEY);
+            if (firstVisit && parsed.every(x => !Number(x.shares) && x.costPrice == null)) {
+              const stock = merged.find(x => x.symbol === '2408' && !x.isCustom);
+              const seed = DEFAULT_STOCKS.find(x => x.symbol === '2408');
+              if (stock) Object.assign(stock, { shares: seed.shares, costPrice: seed.costPrice });
+            }
+            if (upgrade || firstVisit) {
               localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+              localStorage.setItem(SEED_KEY, '1');
               localStorage.setItem(STORAGE_KEY + '_expanded', '1');
             }
             return merged;
@@ -885,6 +894,7 @@
 
     function saveStocks() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.stocks));
+        localStorage.setItem(SEED_KEY, '1');
         localStorage.setItem(STORAGE_KEY + '_expanded', '1'); } catch (e) {}
     }
 
