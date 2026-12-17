@@ -1,17 +1,33 @@
 # goat.html
 
-**首頁：[Home](https://kazusa777.github.io/goat.html/)**
-**圖鑑：[圖鑑](https://kazusa777.github.io/seer7/)**
+[**開啟網頁目錄**](https://kazusa777.github.io/goat.html/home.html) · [網站入口](https://kazusa777.github.io/goat.html/) · [賽爾號圖鑑](https://kazusa777.github.io/seer7/)
 
-## 小工具
+從網頁目錄搜尋名稱或檔案路徑，也可以按「工具」、「Windows」、「流程圖」和「山羊圖鑑」篩選。
 
-- [影片比對 1.0](https://kazusa777.github.io/goat.html/影片比對1.0.html)
-- [賽爾號台服鑽石轉換工具 1.0](https://kazusa777.github.io/goat.html/賽爾號台服鑽石轉換工具1.0.html)
-- [賽爾號台服鑽石轉換工具 2.0](https://kazusa777.github.io/goat.html/賽爾號台服鑽石轉換工具2.0.html)
-- [erobook V4.0 專案流程圖](<https://kazusa777.github.io/goat.html/erobook%20V4.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html>)
-- [erobook V5.0 專案流程圖](<https://kazusa777.github.io/goat.html/erobook%20V5.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html>)
-- [常用 Windows 批次檔 (.bat) 腳本介紹](<https://kazusa777.github.io/goat.html/%E5%B8%B8%E7%94%A8%20Windows%20%E6%89%B9%E6%AC%A1%E6%AA%94%20(.bat)%20%E8%85%B3%E6%9C%AC%E4%BB%8B%E7%B4%B9.html>)
-- [常用 Windows 軟體介紹.html](<https://kazusa777.github.io/goat.html/%E5%B8%B8%E7%94%A8%20Windows%20%E8%BB%9F%E9%AB%94%E4%BB%8B%E7%B4%B9.html>)
+## 工具
+
+| 網頁 | 功能 |
+| --- | --- |
+| [股票儀表板與交易計算機](https://kazusa777.github.io/goat.html/%E8%82%A1%E7%A5%A8.html) | 追蹤台股、美股與 ETF，查看走勢、管理持股及試算交易成本 |
+| [影片比對 1.0](https://kazusa777.github.io/goat.html/%E5%BD%B1%E7%89%87%E6%AF%94%E5%B0%8D1.0.html) | 同步播放兩段本機影片，共用時間軸，可分別調整亮度與靜音 |
+| [賽爾號台服鑽石轉換工具 1.0](https://kazusa777.github.io/goat.html/%E8%B3%BD%E7%88%BE%E8%99%9F%E5%8F%B0%E6%9C%8D%E9%91%BD%E7%9F%B3%E8%BD%89%E6%8F%9B%E5%B7%A5%E5%85%B71.0.html) | 換算台幣、台服鑽石與陸服鑽石，估算預算 |
+| [賽爾號台服鑽石轉換工具 2.0](https://kazusa777.github.io/goat.html/%E8%B3%BD%E7%88%BE%E8%99%9F%E5%8F%B0%E6%9C%8D%E9%91%BD%E7%9F%B3%E8%BD%89%E6%8F%9B%E5%B7%A5%E5%85%B72.0.html) | 新增自訂匯率、計算尚缺的鑽石與台幣，並可匯出含方案的 HTML |
+
+### 股票報價與追蹤
+
+- 預設追蹤 11 檔台股與 ETF。可在「納入追蹤標的」旁篩選台股、美股、股票、ETF 或持有中的標的，並按漲跌幅、代號或股價排序。
+- 在 Worker 設定中選擇每 5、10、15、30 或 60 秒更新一次，預設為 60 秒。手動更新後會重新倒數，也可以關閉自動更新。
+- 網頁會將追蹤代號傳給設定的 Cloudflare Worker，向 Yahoo Finance 查詢行情。畫面顯示的是資料取得時間，報價可能延遲。連線失敗時會保留上次資料。
+- 持股、成本和 Worker 設定儲存在目前瀏覽器，換裝置不會自動同步。
+
+## erobook 完整流程圖
+
+[V6.0](https://kazusa777.github.io/goat.html/erobook%20V6.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html) · [V5.0](https://kazusa777.github.io/goat.html/erobook%20V5.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html) · [V4.0](https://kazusa777.github.io/goat.html/erobook%20V4.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html)
+
+## Windows
+
+- [常用 Windows 批次檔（.bat）腳本介紹](https://kazusa777.github.io/goat.html/%E5%B8%B8%E7%94%A8%20Windows%20%E6%89%B9%E6%AC%A1%E6%AA%94%20%28.bat%29%20%E8%85%B3%E6%9C%AC%E4%BB%8B%E7%B4%B9.html) 提供 6 個可下載的腳本。第 4 項「檢查影片損壞」需要 PowerShell 和 FFmpeg，請先閱讀使用說明。
+- [常用 Windows 軟體介紹](https://kazusa777.github.io/goat.html/%E5%B8%B8%E7%94%A8%20Windows%20%E8%BB%9F%E9%AB%94%E4%BB%8B%E7%B4%B9.html)
 
 ## 山羊與綿羊
 
@@ -23,14 +39,25 @@
 - [努比亞山羊](https://kazusa777.github.io/goat.html/html/link_to_page5.html)
 - [圖片集](https://kazusa777.github.io/goat.html/html/link_to_page6.html)
 
-## 網頁操作
+## 浮球與主題
 
-- 首頁會自動列出儲存庫裡的 HTML 網頁，也可以用搜尋框找頁面。
-- 右上角「切換頁面」可以開啟其他網頁。
-- 拖曳右上角的導覽按鈕可以移動整組按鈕；拖曳後會固定位置。也可以按圖釘固定或解除固定，切換頁面後位置會保留。
-- 新增 HTML 並推送到 `main` 後，GitHub Actions 會替新頁面加入共用導覽，然後將網頁和清單一併部署到 GitHub Pages。
+點開右下角的浮球，可搜尋及切換網頁、查看最近瀏覽、返回首頁或回到頁首。收合後拖曳浮球可移動位置，放開時會吸附到左右邊緣。選擇「固定位置」可避免誤拖。
 
+主題預設為「淺色」，另有「深色」、「粉紫色」、「跟隨系統」和「原始」。選擇「原始」會停用浮球的配色調整，保留各頁自己的樣式。瀏覽器會記住主題和浮球位置。
 
-## 部署
+## 新增網頁與部署
 
-在 GitHub 的 **Settings → Pages** 將 **Source** 設為 **GitHub Actions**。推送到 `main` 會自動執行 **Deploy GitHub Pages**，也可以在 **Actions** 手動執行。部署進度與網站網址可從該次執行記錄查看。
+1. 將 HTML 和所需資源放入 `site/` 或其子資料夾。根目錄的 `index.html` 和 `goat.html` 留給建置程式產生。
+2. 將變更推送到 `main`。[Deploy GitHub Pages](https://github.com/kazusa777/goat.html/actions) 會執行 `scripts/build_site.py`，產生 `pages.json` 並為缺少浮球的內容頁加入共用導覽。
+3. 部署成功後，開啟網頁目錄確認新頁面。入口頁 `500.html` 和目錄本身 `home.html` 不會列成卡片。
+
+**本機預覽**　直接開啟 `site/home.html` 會使用 `site/site-nav.js` 內建的備用清單。新增頁面後若要驗證自動收錄和浮球，請在專案根目錄執行以下指令，並使用尚未存在的預覽資料夾。
+
+```powershell
+Copy-Item -Recurse site _preview
+Copy-Item README.md _preview
+python scripts/build_site.py _preview
+python -m http.server 8000 --bind 127.0.0.1 --directory _preview
+```
+
+在瀏覽器開啟 `http://127.0.0.1:8000/home.html`。建置會寫入目標資料夾，請勿直接對 `site/` 執行。
