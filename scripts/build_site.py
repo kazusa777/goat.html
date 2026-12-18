@@ -10,6 +10,9 @@ def build_site(root: Path) -> None:
     home = root / "home.html"
     navigation = root / "site-nav.js"
     landing = root / "500.html"
+    favicon = root / "favicon.svg"
+    if not favicon.is_file():
+        raise SystemExit("Missing favicon.svg")
     if not all(path.is_file() for path in (home, navigation, landing)):
         raise SystemExit("The site requires 500.html, home.html, and site-nav.js.")
 
@@ -20,12 +23,25 @@ def build_site(root: Path) -> None:
 
     pages = []
     for page in sorted(root.rglob("*")):
-        if page == landing or not page.is_file() or page.suffix.lower() not in {".html", ".htm"}:
+        if not page.is_file() or page.suffix.lower() not in {".html", ".htm"}:
             continue
 
-        pages.append(page.relative_to(root).as_posix())
         source = page.read_text(encoding="utf-8-sig")
+        href = Path(os.path.relpath(favicon, page.parent)).as_posix()
+        icon = f'<link rel="icon" type="image/svg+xml" href="{href}">'
+        icon_pattern = r"""<link\b[^>]*\brel\s*=\s*["'](?:shortcut\s+)?icon["'][^>]*>"""
+        if re.search(icon_pattern, source, re.I):
+            source = re.sub(icon_pattern, icon, source, flags=re.I)
+        else:
+            head_end = re.search(r"</head\s*>|<body\b", source, re.I)
+            pos = head_end.start() if head_end else 0
+            source = source[:pos] + icon + "\n" + source[pos:]
+        if page == landing:
+            page.write_text(source, encoding="utf-8")
+            continue
+        pages.append(page.relative_to(root).as_posix())
         if "data-goat-site-nav" in source:
+            page.write_text(source, encoding="utf-8")
             continue
 
         relative_script = Path(os.path.relpath(navigation, page.parent)).as_posix()

@@ -1,8 +1,14 @@
 # goat.html
 
-[**開啟網頁目錄**](https://kazusa777.github.io/goat.html/home.html) · [網站入口](https://kazusa777.github.io/goat.html/) · [賽爾號圖鑑](https://kazusa777.github.io/seer7/)
+[**開啟網頁目錄**](https://kazusa777.github.io/goat.html/home.html) · [網站入口](https://kazusa777.github.io/goat.html/) · [圖鑑](https://kazusa777.github.io/seer7/)
 
-從網頁目錄搜尋名稱或檔案路徑，也可以按「工具」、「Windows」、「流程圖」和「山羊圖鑑」篩選。
+從網頁目錄搜尋名稱或檔案路徑，也可以按「遊戲」、「工具」、「Windows」、「流程圖」和「山羊圖鑑」篩選。
+
+## 遊戲
+
+[西洋棋](https://kazusa777.github.io/goat.html/西洋棋/西洋棋.html) 支援人機對戰、同機雙人、AI 對戰和棋局教練。可調整每方用時、棋盤外觀及棋子樣式。
+
+首次選用大型引擎或棋局教練時，需要下載額外資料。離線使用時，請保留 `西洋棋.html`、`menus.css` 和同層的 `engines/` 資料夾。
 
 ## 工具
 

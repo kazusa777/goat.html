@@ -16,6 +16,7 @@
 
   // Also support opening the source files directly before the site build.
   const fallback = [
+  "西洋棋/西洋棋.html",
   "erobook V4.0完整流程圖.html",
   "erobook V5.0完整流程圖.html",
   "erobook V6.0完整流程圖.html",
@@ -245,6 +246,7 @@
   new ResizeObserver(position).observe(panel);
   position();
   function category(path) {
+    if(path.startsWith('西洋棋/')) return '遊戲';
     if(path.startsWith('html/')) return '山羊圖鑑';
     if(/^(賽爾號|影片|股票)/.test(path)) return '工具';
     if(path.startsWith('erobook')) return '流程圖';
