@@ -30,6 +30,11 @@
 
 [V6.0](https://kazusa777.github.io/goat.html/erobook%20V6.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html) · [V5.0](https://kazusa777.github.io/goat.html/erobook%20V5.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html) · [V4.0](https://kazusa777.github.io/goat.html/erobook%20V4.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html)
 
+
+## erobook 完整流程圖
+[seer7 專案完整流程圖.htm]()
+
+
 ## Windows
 
 - [常用 Windows 批次檔（.bat）腳本介紹](https://kazusa777.github.io/goat.html/%E5%B8%B8%E7%94%A8%20Windows%20%E6%89%B9%E6%AC%A1%E6%AA%94%20%28.bat%29%20%E8%85%B3%E6%9C%AC%E4%BB%8B%E7%B4%B9.html) 提供 6 個可下載的腳本。第 4 項「檢查影片損壞」需要 PowerShell 和 FFmpeg，請先閱讀使用說明。
