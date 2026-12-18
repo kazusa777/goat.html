@@ -1,6 +1,6 @@
 # goat.html
 
-[**開啟網頁目錄**](https://kazusa777.github.io/goat.html/home.html) · [網站入口](https://kazusa777.github.io/goat.html/) · [圖鑑](https://kazusa777.github.io/seer7/)
+[**開啟網頁目錄**](https://kazusa777.github.io/goat.html/home.html) · [網站入口](https://kazusa777.github.io/goat.html/) · [賽爾號圖鑑](https://kazusa777.github.io/seer7/)
 
 從網頁目錄搜尋名稱或檔案路徑，也可以按「遊戲」、「工具」、「Windows」、「流程圖」和「山羊圖鑑」篩選。
 
