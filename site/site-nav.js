@@ -16,6 +16,7 @@
 
   // Also support opening the source files directly before the site build.
   const fallback = [
+  "HTML編輯器.html", "Markdown編輯器.html",
   "erobook V4.0完整流程圖.html",
   "erobook V5.0完整流程圖.html",
   "erobook V6.0完整流程圖.html",
@@ -251,7 +252,7 @@
     if(path.startsWith('html/')) return '山羊圖鑑';
     if(path.includes('/')) return path.split('/')[0];
     if(path.includes('流程圖')) return '流程圖';
-    if(/^(賽爾號|影片|股票)/.test(path)) return '工具';
+    if(/^(賽爾號|影片|股票|HTML編輯器|Markdown編輯器)/.test(path)) return '工具';
     if(path.startsWith('erobook')) return '流程圖';
     if(path.startsWith('常用')) return 'Windows';
     return '其他';

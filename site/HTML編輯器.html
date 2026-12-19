@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML 編輯器</title><link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="editor/codemirror.css"><link rel="stylesheet" href="editor/ui.css"></head>
+<body data-type="HTML">
+<header><b>HTML 編輯器</b><button id="openFile">開啟檔案</button><button id="copy">複製原始碼</button><button id="save">下載 HTML</button>
+<span id="msg" role="status">拖曳檔案到此視窗</span><button id="mobile">手機預覽</button><button id="clearAll">清除</button></header>
+<input hidden type="file" id="file">
+<main><section><div class="bar">原始碼 <span id="count"></span></div><div id="source"></div></section>
+<section><div class="bar">即時預覽 · 點擊可編輯 <span>腳本已停用</span></div>
+<div id="paper"><iframe title="可編輯預覽" sandbox="allow-same-origin"></iframe></div></section></main>
+<div id="drop">放開以載入 HTML 檔案</div>
+<script src="editor/codemirror.js"></script><script src="editor/xml.js"></script><script src="editor/javascript.js"></script>
+<script src="editor/css.js"></script><script src="editor/htmlmixed.js"></script><script src="editor/markdown.js"></script>
+<script src="editor/marked.min.js"></script><script src="editor/turndown.js"></script><script src="editor/turndown-plugin-gfm.js"></script>
+<script src="editor/edit.js"></script><script src="site-nav.js" data-goat-site-nav defer></script></body></html>
