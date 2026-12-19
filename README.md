@@ -14,10 +14,14 @@
 
 | 網頁 | 功能 |
 | --- | --- |
+| [HTML 編輯器](https://kazusa777.github.io/goat.html/HTML%E7%B7%A8%E8%BC%AF%E5%99%A8.html) | 拖入 HTML 檔，左側編輯原始碼，右側即時預覽並可直接修改文字。預覽會停用腳本並限制外部資源。 |
+| [Markdown 編輯器](https://kazusa777.github.io/goat.html/Markdown%E7%B7%A8%E8%BC%AF%E5%99%A8.html) | 拖入 Markdown 檔，即時預覽標題、表格與程式碼。直接編輯預覽時，原始碼格式可能重新排版。 |
 | [股票儀表板與交易計算機](https://kazusa777.github.io/goat.html/%E8%82%A1%E7%A5%A8.html) | 追蹤台股、美股與 ETF，查看走勢、管理持股及試算交易成本 |
 | [影片比對 1.0](https://kazusa777.github.io/goat.html/%E5%BD%B1%E7%89%87%E6%AF%94%E5%B0%8D1.0.html) | 同步播放兩段本機影片，共用時間軸，可分別調整亮度與靜音 |
 | [賽爾號台服鑽石轉換工具 1.0](https://kazusa777.github.io/goat.html/%E8%B3%BD%E7%88%BE%E8%99%9F%E5%8F%B0%E6%9C%8D%E9%91%BD%E7%9F%B3%E8%BD%89%E6%8F%9B%E5%B7%A5%E5%85%B71.0.html) | 換算台幣、台服鑽石與陸服鑽石，估算預算 |
 | [賽爾號台服鑽石轉換工具 2.0](https://kazusa777.github.io/goat.html/%E8%B3%BD%E7%88%BE%E8%99%9F%E5%8F%B0%E6%9C%8D%E9%91%BD%E7%9F%B3%E8%BD%89%E6%8F%9B%E5%B7%A5%E5%85%B72.0.html) | 新增自訂匯率、計算尚缺的鑽石與台幣，並可匯出含方案的 HTML |
+
+兩個編輯器都支援複製原始碼、手機寬度預覽和下載。離線使用時，請保留同層的 `editor/` 資料夾。
 
 ### 股票報價與追蹤
 
@@ -63,7 +67,7 @@
 | `site/html/` 下的頁面 | 山羊圖鑑 |
 | 其他子資料夾下的頁面 | `site/` 下第一層資料夾的名稱 |
 | 直接放在 `site/`，檔名含「流程圖」或以 `erobook` 開頭 | 流程圖 |
-| 直接放在 `site/`，檔名以「賽爾號」、「影片」或「股票」開頭 | 工具 |
+| 直接放在 `site/`，檔名以「賽爾號」、「影片」、「股票」、「HTML編輯器」或「Markdown編輯器」開頭 | 工具 |
 | 直接放在 `site/`，檔名以「常用」開頭 | Windows |
 | 其餘直接放在 `site/` 的頁面 | 其他 |
 
