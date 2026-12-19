@@ -16,7 +16,6 @@
 
   // Also support opening the source files directly before the site build.
   const fallback = [
-  "西洋棋/西洋棋.html",
   "erobook V4.0完整流程圖.html",
   "erobook V5.0完整流程圖.html",
   "erobook V6.0完整流程圖.html",
@@ -28,10 +27,12 @@
   "html/link_to_page4.html",
   "html/link_to_page5.html",
   "html/link_to_page6.html",
+  "seer7 專案完整流程圖.html",
   "常用 Windows 批次檔 (.bat) 腳本介紹.html",
   "常用 Windows 軟體介紹.html",
   "影片比對1.0.html",
   "股票.html",
+  "西洋棋/西洋棋.html",
   "賽爾號台服鑽石轉換工具1.0.html",
   "賽爾號台服鑽石轉換工具2.0.html"
 ];
@@ -248,6 +249,8 @@
   function category(path) {
     if(path.startsWith('西洋棋/')) return '遊戲';
     if(path.startsWith('html/')) return '山羊圖鑑';
+    if(path.includes('/')) return path.split('/')[0];
+    if(path.includes('流程圖')) return '流程圖';
     if(/^(賽爾號|影片|股票)/.test(path)) return '工具';
     if(path.startsWith('erobook')) return '流程圖';
     if(path.startsWith('常用')) return 'Windows';
@@ -317,5 +320,5 @@
     render();
   }
   if(location.protocol==='file:') start(fallback);
-  else fetch(new URL('pages.json',root)).then(r=>r.ok?r.json():fallback).catch(()=>fallback).then(start);
+  else fetch(new URL('pages.json',root),{cache:'no-cache'}).then(r=>r.ok?r.json():fallback).catch(()=>fallback).then(start);
 })();
