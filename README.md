@@ -32,7 +32,7 @@
 
 
 ## erobook 完整流程圖
-[seer7 專案完整流程圖.htm]()
+[seer7 專案完整流程圖](https://kazusa.loc.cc/seer7%20%E5%B0%88%E6%A1%88%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html)
 
 
 ## Windows
