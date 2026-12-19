@@ -31,8 +31,8 @@
 [V6.0](https://kazusa777.github.io/goat.html/erobook%20V6.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html) · [V5.0](https://kazusa777.github.io/goat.html/erobook%20V5.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html) · [V4.0](https://kazusa777.github.io/goat.html/erobook%20V4.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html)
 
 
-## erobook 完整流程圖
-[seer7 專案完整流程圖](https://kazusa.loc.cc/seer7%20%E5%B0%88%E6%A1%88%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html)
+## seer7 賽爾號圖鑑 完整流程圖
+[seer7 賽爾號圖鑑 專案完整流程圖](https://kazusa.loc.cc/seer7%20%E5%B0%88%E6%A1%88%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html)
 
 
 ## Windows
