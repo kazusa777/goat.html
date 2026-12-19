@@ -24,16 +24,13 @@
 - 預設追蹤 11 檔台股與 ETF。可在「納入追蹤標的」旁篩選台股、美股、股票、ETF 或持有中的標的，並按漲跌幅、代號或股價排序。
 - 在 Worker 設定中選擇每 5、10、15、30 或 60 秒更新一次，預設為 60 秒。手動更新後會重新倒數，也可以關閉自動更新。
 - 網頁會將追蹤代號傳給設定的 Cloudflare Worker，向 Yahoo Finance 查詢行情。畫面顯示的是資料取得時間，報價可能延遲。連線失敗時會保留上次資料。
-- 持股、成本和 Worker 設定儲存在目前瀏覽器，換裝置不會自動同步。
+- 預設庫存包含南亞科（2408）1,000 股，每股成本 363 元。這筆資料隨網頁公開，並非券商帳戶同步結果。
+- 自行修改的持股、成本和 Worker 設定儲存在目前瀏覽器，換裝置不會自動同步。
 
-## erobook 完整流程圖
+## 流程圖
 
-[V6.0](https://kazusa777.github.io/goat.html/erobook%20V6.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html) · [V5.0](https://kazusa777.github.io/goat.html/erobook%20V5.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html) · [V4.0](https://kazusa777.github.io/goat.html/erobook%20V4.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html)
-
-
-## seer7 賽爾號圖鑑 完整流程圖
-[seer7 賽爾號圖鑑 專案完整流程圖](https://kazusa.loc.cc/seer7%20%E5%B0%88%E6%A1%88%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html)
-
+- **erobook** [V6.0](https://kazusa777.github.io/goat.html/erobook%20V6.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html) · [V5.0](https://kazusa777.github.io/goat.html/erobook%20V5.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html) · [V4.0](https://kazusa777.github.io/goat.html/erobook%20V4.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html)
+- [seer7 賽爾號圖鑑 專案完整流程圖](https://kazusa.loc.cc/seer7%20%E5%B0%88%E6%A1%88%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html)
 
 ## Windows
 
@@ -56,13 +53,29 @@
 
 主題預設為「淺色」，另有「深色」、「粉紫色」、「跟隨系統」和「原始」。選擇「原始」會停用浮球的配色調整，保留各頁自己的樣式。瀏覽器會記住主題和浮球位置。
 
+## 網頁如何自動分類
+
+首頁和浮球共用分類規則。建置時會掃描 `site/` 下的 HTML 檔案，分類時優先使用第一層資料夾名稱。例如 `site/遊戲/棋類/象棋.html` 會歸入「遊戲」。新增分類時，將 HTML 放進同名資料夾即可，空資料夾不會顯示。
+
+| 檔案位置或命名 | 顯示分類 |
+| --- | --- |
+| `site/西洋棋/` 下的頁面 | 遊戲 |
+| `site/html/` 下的頁面 | 山羊圖鑑 |
+| 其他子資料夾下的頁面 | `site/` 下第一層資料夾的名稱 |
+| 直接放在 `site/`，檔名含「流程圖」或以 `erobook` 開頭 | 流程圖 |
+| 直接放在 `site/`，檔名以「賽爾號」、「影片」或「股票」開頭 | 工具 |
+| 直接放在 `site/`，檔名以「常用」開頭 | Windows |
+| 其餘直接放在 `site/` 的頁面 | 其他 |
+
+例如 `site/seer7 專案完整流程圖.html` 會自動歸入「流程圖」，可保留原網址。若移動已發布的檔案，請同步更新指向它的連結。README 的連結清單仍需手動維護。
+
 ## 新增網頁與部署
 
 1. 將 HTML 和所需資源放入 `site/` 或其子資料夾。根目錄的 `index.html` 和 `goat.html` 留給建置程式產生。
-2. 將變更推送到 `main`。[Deploy GitHub Pages](https://github.com/kazusa777/goat.html/actions) 會執行 `scripts/build_site.py`，產生 `pages.json` 並為缺少浮球的內容頁加入共用導覽。
+2. 將變更推送到 `main`。[Deploy GitHub Pages](https://github.com/kazusa777/goat.html/actions) 會執行 `scripts/build_site.py`，產生 `pages.json`、套用共用分頁圖示 `favicon.svg`，並為缺少浮球的內容頁加入共用導覽。
 3. 部署成功後，開啟網頁目錄確認新頁面。入口頁 `500.html` 和目錄本身 `home.html` 不會列成卡片。
 
-**本機預覽**　直接開啟 `site/home.html` 會使用 `site/site-nav.js` 內建的備用清單。新增頁面後若要驗證自動收錄和浮球，請在專案根目錄執行以下指令，並使用尚未存在的預覽資料夾。
+**本機預覽**　直接開啟 `site/home.html` 會使用 `site/site-nav.js` 內建的備用清單，不會自動掃描資料夾。新增頁面後若要驗證自動收錄和浮球，請在專案根目錄執行以下指令，並使用尚未存在的預覽資料夾。
 
 ```powershell
 Copy-Item -Recurse site _preview
