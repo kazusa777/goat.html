@@ -257,11 +257,30 @@
     if(path.startsWith('常用')) return 'Windows';
     return '其他';
   }
-  function start(paths) {
+  // Browsers block fetching local JSON when opening HTML directly.
+  const offlineLinks = [
+    {name:'賽爾號圖鑑', url:'https://kazusa777.github.io/seer7/', category:'工具', newTab:false}
+  ];
+  function setDestination(anchor,page) {
+    anchor.href=page.url;
+    if(page.newTab){
+      anchor.target='_blank';
+      anchor.rel='noopener noreferrer';
+    }
+  }
+  function start(paths,external) {
     const pages=paths.map(path=>({
       path, group:category(path), name:names[path] || path.split('/').pop().replace(/\.html?$/i,''),
       url:new URL(path.split('/').map(encodeURIComponent).join('/'),root)
     })).sort((a,b)=>a.path.localeCompare(b.path,'zh-Hant'));
+    for(const item of external){
+      if(typeof item?.name!=='string' || !item.name.trim() || typeof item.url!=='string') continue;
+      let url;
+      try { url=new URL(item.url); } catch { continue; }
+      if(!['https:','http:'].includes(url.protocol)) continue;
+      const group=typeof item.category==='string' && item.category.trim() || '其他';
+      pages.push({name:item.name.trim(),group,url,path:url.href,newTab:item.newTab===true});
+    }
     const groups=[...new Set(pages.map(page=>page.group))];
     const matches=(page,input)=>(page.name+' '+page.path).toLowerCase().includes(input.value.trim().toLowerCase());
     const recent=prefs.recent.map(path=>pages.find(page=>page.path===path)).filter(page=>page && page.path!==current);
@@ -277,7 +296,7 @@
         list.append(heading);
         for(const page of items){
           const a=document.createElement('a');
-          a.href=page.url;
+          setDestination(a,page);
           a.textContent=page.name;
           if(page.path===current) a.setAttribute('aria-current','page');
           list.append(a);
@@ -292,6 +311,19 @@
     links();
     if(!home) return;
     const directory=pages.filter(page=>page.path!=='home.html');
+    const order=document.querySelector('#page-order');
+    const collator=new Intl.Collator('zh-Hant',{numeric:true,sensitivity:'base'});
+    const byName=(a,b)=>collator.compare(a.name,b.name);
+    const sorters=new Map([
+      ['name',byName],
+      ['reverse',(a,b)=>byName(b,a)],
+      ['group',(a,b)=>collator.compare(a.group,b.group)||byName(a,b)],
+      ['path',(a,b)=>collator.compare(a.path,b.path)]
+    ]);
+    if(order){
+      if(sorters.has(prefs.order)) order.value=prefs.order;
+      order.onchange=()=>{prefs.order=order.value;save();render()};
+    }
     const input=document.querySelector('#search'),list=document.querySelector('#pages');
     let filter='全部';
     for(const group of ['全部',...new Set(directory.map(page=>page.group))]){
@@ -303,16 +335,18 @@
     function render(){
       document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===filter));
       const shown=directory.filter(page=>(filter==='全部'||page.group===filter) && matches(page,input));
+      const compare=sorters.get(order?.value);
+      if(compare) shown.sort(compare);
       document.querySelector('#status').textContent=shown.length+' 個網頁';
       list.replaceChildren();
       for(const page of shown){
         const card=document.createElement('a');
         card.className='page-card';
-        card.href=page.url;
+        setDestination(card,page);
         card.innerHTML='<footer></footer><span class="page-title"></span><span class="page-path"></span>';
         card.children[0].textContent=page.group;
         card.children[1].textContent=page.name;
-        card.children[2].textContent=page.path;
+        card.children[2].textContent=page.path.replace(/^https?:\/\//,'');
         list.append(card);
       }
       if(!shown.length) list.textContent='找不到符合的網頁，請更換分類或搜尋詞。';
@@ -320,6 +354,17 @@
     input.oninput=render;
     render();
   }
-  if(location.protocol==='file:') start(fallback);
-  else fetch(new URL('pages.json',root),{cache:'no-cache'}).then(r=>r.ok?r.json():fallback).catch(()=>fallback).then(start);
+  async function loadList(file,backup){
+    if(location.protocol==='file:') return backup;
+    try {
+      const response=await fetch(new URL(file,root),{cache:'no-cache'});
+      if(response.ok){
+        const data=await response.json();
+        if(Array.isArray(data)) return data;
+      }
+    } catch {}
+    return backup;
+  }
+  Promise.all([loadList('pages.json',fallback),loadList('links.json',offlineLinks)])
+    .then(([paths,external])=>start(paths,external));
 })();

@@ -16,7 +16,16 @@
     </header>
     <div class="toolbar">
       <div class="filters" aria-label="網頁分類"></div>
-      <span id="status" aria-live="polite">清單讀取中…</span>
+      <div class="directory-order">
+        <span id="status" aria-live="polite">清單讀取中…</span>
+        <select id="page-order" aria-label="網頁排序">
+          <option value="default">預設順序</option>
+          <option value="name">名稱升冪</option>
+          <option value="reverse">名稱降冪</option>
+          <option value="group">依分類排列</option>
+          <option value="path">依檔案路徑</option>
+        </select>
+      </div>
     </div>
     <section id="pages" class="grid" aria-label="所有網頁"></section>
   </main>
