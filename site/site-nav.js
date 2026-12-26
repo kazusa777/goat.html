@@ -282,7 +282,12 @@
       pages.push({name:item.name.trim(),group,url,path:url.href,newTab:item.newTab===true});
     }
     const groups=[...new Set(pages.map(page=>page.group))];
-    const matches=(page,input)=>(page.name+' '+page.path).toLowerCase().includes(input.value.trim().toLowerCase());
+    const normalize=s=>s.normalize('NFKC').toLowerCase().trim();
+    const matches=(page,input)=>{
+      const text=normalize([page.name,page.path.replace(/\.html?$/i,''),page.group].join(' '));
+      if(normalize(input.value).includes('.htm')) return normalize(page.path).includes(normalize(input.value));
+      return normalize(input.value).split(/\s+/).every(word=>text.includes(word));
+    };
     const recent=prefs.recent.map(path=>pages.find(page=>page.path===path)).filter(page=>page && page.path!==current);
     prefs.recent=[current,...recent.map(page=>page.path)].slice(0,4);
     save();
@@ -325,6 +330,55 @@
       order.onchange=()=>{prefs.order=order.value;save();render()};
     }
     const input=document.querySelector('#search'),list=document.querySelector('#pages');
+    const results=document.querySelector('#suggestions');
+    let active=-1;
+    function closeResults(){
+      active=-1;
+      if(results) results.hidden=true;
+      input.setAttribute('aria-expanded','false');
+      input.removeAttribute('aria-activedescendant');
+    }
+    function suggest(shown){
+      closeResults();
+      if(!results || !input.value.trim() || document.activeElement!==input) return;
+      results.replaceChildren();
+      for(const page of shown){
+        const link=document.createElement('a'),group=document.createElement('small');
+        link.id='match-'+results.childElementCount;
+        link.tabIndex=-1;
+        link.setAttribute('role','option');
+        setDestination(link,page);
+        group.textContent=page.group;
+        link.append(page.name,group);
+        results.append(link);
+      }
+      if(!shown.length) results.textContent='找不到符合的網頁';
+      results.hidden=false;
+      results.scrollTop=0;
+      input.setAttribute('aria-expanded','true');
+    }
+    input.onkeydown=e=>{
+      if(e.isComposing || !results || results.hidden) return;
+      if(e.key==='Escape'){ e.preventDefault(); closeResults(); return; }
+      const items=results.children;
+      if(!items.length) return;
+      if(e.key==='Enter'){
+        e.preventDefault();
+        items[Math.max(0,active)].click();
+      }else if(['ArrowDown','ArrowUp'].includes(e.key)){
+        e.preventDefault();
+        items[active]?.removeAttribute('aria-selected');
+        active=e.key==='ArrowDown'?(active+1)%items.length:(active<=0?items.length-1:active-1);
+        items[active].setAttribute('aria-selected','true');
+        input.setAttribute('aria-activedescendant',items[active].id);
+        items[active].scrollIntoView({block:'nearest'});
+      }
+    };
+    results?.addEventListener('mousedown',e=>e.preventDefault());
+    results?.addEventListener('click',closeResults);
+    input.onblur=closeResults;
+    input.onfocus=render;
+    input.onclick=()=>{if(results?.hidden) render()};
     let filter='全部';
     for(const group of ['全部',...new Set(directory.map(page=>page.group))]){
       const button=document.createElement('button');
@@ -337,6 +391,7 @@
       const shown=directory.filter(page=>(filter==='全部'||page.group===filter) && matches(page,input));
       const compare=sorters.get(order?.value);
       if(compare) shown.sort(compare);
+      suggest(shown);
       document.querySelector('#status').textContent=shown.length+' 個網頁';
       list.replaceChildren();
       for(const page of shown){

@@ -24,7 +24,7 @@ th{font-weight:600}tbody tr:nth-child(even){background:#f6f8fa}
 img{max-width:100%}hr{border:0;border-top:3px solid #d0d7de}
 @media(max-width:480px){body{padding:16px}th,td{padding:5px 8px}}
 </style>`;
-const guard='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data: blob:; base-uri \'none\'; form-action \'none\'">';
+const guard='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src https: data: blob:; base-uri \'none\'; form-action \'none\'">';
 let writing=false,timer,dirty=false,filename=md?'文件.md':'網頁.html',version=0;
 function preview(){
  const text=editor.getValue(),id=++version;
