@@ -2,17 +2,6 @@
 
 [**開啟網頁目錄**](https://kazusa777.github.io/goat.html/home.html) · [網站入口](https://kazusa777.github.io/goat.html/) · [賽爾號圖鑑](https://kazusa777.github.io/seer7/)
 
-## 復古桌面
-
-從 [500 入口](https://kazusa.loc.cc/) 點選 **You**，或直接開啟 [桌面](https://kazusa.loc.cc/goat.html)。網頁目錄預設收合，可從桌面或「開始」開啟。
-
-- **排列捷徑**　拖到空格可保留空位，拖到另一個圖示上會互換。瀏覽器分別記住寬版和窄版的位置。
-- **尋找網頁**　按 Ctrl + F 或點選「搜尋」，輸入一個字即可查看結果。可依分類篩選、切換清單與圖示檢視，並按名稱、分類或路徑排序。
-- **桌面設定**　選擇網頁主題、圖示大小和背景。點擊視窗外或按 Esc 可關閉設定。
-- **桌布輪播**　預設每 5 分鐘換圖。至少有兩張圖片時，重新整理會避開上一張。點縮圖可固定背景，按「隨機播放」可恢復輪播。
-
-桌面圖示取自 [Windows UI Assets 的 Windows XP 圖庫](https://github.com/bartekl1/windows-ui-assets/tree/main/Icons/Windows%20XP)。
-
 ### 新增桌布
 
 直接在 GitHub 將 JPG、JPEG、PNG、WebP 或 GIF 放進 `site/wallpapers/`，建置時會重新產生輪播與縮圖清單。這些檔案會公開，請只加入適合公開的圖片。
@@ -113,3 +102,6 @@ python -m http.server 8000 --bind 127.0.0.1 --directory _preview
 ```
 
 在瀏覽器開啟 `http://127.0.0.1:8000/home.html`。建置會寫入目標資料夾，請勿直接對 `site/` 執行。
+
+桌面圖示取自 [Windows UI Assets 的 Windows XP 圖庫](https://github.com/bartekl1/windows-ui-assets/tree/main/Icons/Windows%20XP)。
+
