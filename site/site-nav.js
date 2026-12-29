@@ -5,6 +5,7 @@
     '影片比對1.0.html': '影片比對 1.0',
     '賽爾號台服鑽石轉換工具1.0.html': '賽爾號台服鑽石轉換工具 1.0',
     '賽爾號台服鑽石轉換工具2.0.html': '賽爾號台服鑽石轉換工具 2.0',
+    '賽爾號台服鑽石轉換工具3.0.html': '賽爾號台服鑽石轉換工具 3.0',
     'html/index.html': '山羊介紹',
     'html/link_to_page1.html': '台灣山羊',
     'html/link_to_page2.html': '巴貝多綿羊',
@@ -16,6 +17,9 @@
 
   // Also support opening the source files directly before the site build.
   const fallback = [
+  "3-6個月台美科技股整合報告2026-12-22.html",
+  "seer7 專案架構與完整流程圖2.html",
+  "seer7 專案架構與完整流程圖3.html",
   "HTML編輯器.html", "Markdown編輯器.html",
   "erobook V4.0完整流程圖.html",
   "erobook V5.0完整流程圖.html",
@@ -35,7 +39,8 @@
   "股票.html",
   "西洋棋/西洋棋.html",
   "賽爾號台服鑽石轉換工具1.0.html",
-  "賽爾號台服鑽石轉換工具2.0.html"
+  "賽爾號台服鑽石轉換工具2.0.html",
+  "賽爾號台服鑽石轉換工具3.0.html"
 ];
   const root = new URL('./', document.currentScript.src);
   const html = document.documentElement;
@@ -149,16 +154,27 @@
       choices.children[(index+(e.key==='ArrowDown'?1:-1)+modes.length)%modes.length].focus();
     }
   };
-  for (const [value] of modes) {
+  const desktopThemes=home && document.querySelector('#desktopThemes');
+  function selectTheme(value){
+    prefs.theme=value;
+    prefs.themeSelected=true;
+    theme();
+    save();
+  }
+  for (const [value,label] of modes) {
+    if(desktopThemes){
+      const button=document.createElement('button');
+      button.value=value;
+      button.textContent=label;
+      button.onclick=()=>selectTheme(value);
+      desktopThemes.append(button);
+    }
     const option = document.createElement('button');
     option.setAttribute('role','option');
     option.tabIndex = -1;
     option.onclick = () => {
-      prefs.theme = value;
-      prefs.themeSelected = true;
       showThemes(false);
-      theme();
-      save();
+      selectTheme(value);
       themeButton.focus({preventScroll:true});
     };
     choices.append(option);
@@ -181,6 +197,7 @@
     host.toggleAttribute('counter-invert',invert);
     modes.forEach(([value,label,path],i)=>{
       const active = value===prefs.theme;
+      if(desktopThemes)desktopThemes.children[i].setAttribute('aria-pressed',active);
       const option = choices.children[i];
       option.setAttribute('aria-selected',active);
       option.innerHTML = icon(active?'M4 12l5 5L20 6':path)+label;
@@ -192,7 +209,7 @@
 
   function position() {
     const x = prefs.side==='left'?12:innerWidth-60;
-    const y = 12+prefs.y*Math.max(0,innerHeight-72);
+    const y = 12+prefs.y*Math.max(0,innerHeight-72-(home?document.querySelector('#taskbar')?.offsetHeight||0:0));
     host.style.left=x+'px';
     host.style.top=y+'px';
     pin.textContent=prefs.pinned?'解除固定':'固定位置';
@@ -212,6 +229,7 @@
     if(show) get('#close').focus({preventScroll:true});
     else open.focus({preventScroll:true});
   }
+
   let drag, moved=false;
   open.onpointerdown=e=>{
     moved=false;
@@ -228,7 +246,7 @@
   open.onpointerup=e=>{
     if(drag && moved){
       prefs.side=e.clientX<innerWidth/2?'left':'right';
-      prefs.y=Math.max(0,Math.min(1,(e.clientY-36)/Math.max(1,innerHeight-72)));
+      prefs.y=Math.max(0,Math.min(1,(e.clientY-36)/Math.max(1,innerHeight-72-(home?document.querySelector('#taskbar')?.offsetHeight||0:0))));
       save();
     }
     drag=null;
@@ -316,6 +334,17 @@
     links();
     if(!home) return;
     const directory=pages.filter(page=>page.path!=='home.html');
+    const shortcuts=document.querySelector('#shortcuts');
+    if(shortcuts){
+      for(const page of directory){
+        const link=document.createElement('a');
+        setDestination(link,page);
+        link.title=page.name;
+        link.dataset.group=page.group;
+        shortcuts.append(link);
+      }
+      shortcuts.dispatchEvent(new Event('desktop-ready'));
+    }
     const order=document.querySelector('#page-order');
     const collator=new Intl.Collator('zh-Hant',{numeric:true,sensitivity:'base'});
     const byName=(a,b)=>collator.compare(a.name,b.name);
@@ -404,6 +433,7 @@
         card.children[2].textContent=page.path.replace(/^https?:\/\//,'');
         list.append(card);
       }
+      list.dispatchEvent(new CustomEvent('directory-render',{detail:filter}));
       if(!shown.length) list.textContent='找不到符合的網頁，請更換分類或搜尋詞。';
     }
     input.oninput=render;

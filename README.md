@@ -2,9 +2,22 @@
 
 [**開啟網頁目錄**](https://kazusa777.github.io/goat.html/home.html) · [網站入口](https://kazusa777.github.io/goat.html/) · [賽爾號圖鑑](https://kazusa777.github.io/seer7/)
 
-從網頁目錄搜尋名稱或檔案路徑，也可以按「遊戲」、「工具」、「Windows」、「流程圖」和「山羊圖鑑」篩選。
+## 復古桌面
 
-桌機目錄每列顯示 4 張等高圖卡，螢幕變窄時會自動減少欄數。網頁數量旁的選單可依名稱升冪或降冪、分類、檔案路徑排列，也可恢復預設順序。瀏覽器會記住排序選擇。
+從 [500 入口](https://kazusa.loc.cc/) 點選 **You**，或直接開啟 [桌面](https://kazusa.loc.cc/goat.html)。網頁目錄預設收合，可從桌面或「開始」開啟。
+
+- **排列捷徑**　拖到空格可保留空位，拖到另一個圖示上會互換。瀏覽器分別記住寬版和窄版的位置。
+- **尋找網頁**　按 Ctrl + F 或點選「搜尋」，輸入一個字即可查看結果。可依分類篩選、切換清單與圖示檢視，並按名稱、分類或路徑排序。
+- **桌面設定**　選擇網頁主題、圖示大小和背景。點擊視窗外或按 Esc 可關閉設定。
+- **桌布輪播**　預設每 5 分鐘換圖。至少有兩張圖片時，重新整理會避開上一張。點縮圖可固定背景，按「隨機播放」可恢復輪播。
+
+桌面圖示取自 [Windows UI Assets 的 Windows XP 圖庫](https://github.com/bartekl1/windows-ui-assets/tree/main/Icons/Windows%20XP)。
+
+### 新增桌布
+
+直接在 GitHub 將 JPG、JPEG、PNG、WebP 或 GIF 放進 `site/wallpapers/`，建置時會重新產生輪播與縮圖清單。這些檔案會公開，請只加入適合公開的圖片。
+
+在 Windows 安裝 Node.js 後，可將圖片放到與專案資料夾同層的「鎖定」資料夾，再執行「啟動桌面與桌布同步.cmd」。保持視窗開啟，程式會每兩秒檢查新增、改名與刪除。同步只修改本機，推送後才會更新公開網站。刪除來源圖片也會移除未修改的受管副本。
 
 ### 外部網站
 
@@ -28,6 +41,7 @@
 | [影片比對 1.0](https://kazusa777.github.io/goat.html/%E5%BD%B1%E7%89%87%E6%AF%94%E5%B0%8D1.0.html) | 同步播放兩段本機影片，共用時間軸，可分別調整亮度與靜音 |
 | [賽爾號台服鑽石轉換工具 1.0](https://kazusa777.github.io/goat.html/%E8%B3%BD%E7%88%BE%E8%99%9F%E5%8F%B0%E6%9C%8D%E9%91%BD%E7%9F%B3%E8%BD%89%E6%8F%9B%E5%B7%A5%E5%85%B71.0.html) | 換算台幣、台服鑽石與陸服鑽石，估算預算 |
 | [賽爾號台服鑽石轉換工具 2.0](https://kazusa777.github.io/goat.html/%E8%B3%BD%E7%88%BE%E8%99%9F%E5%8F%B0%E6%9C%8D%E9%91%BD%E7%9F%B3%E8%BD%89%E6%8F%9B%E5%B7%A5%E5%85%B72.0.html) | 新增自訂匯率、計算尚缺的鑽石與台幣，並可匯出含方案的 HTML |
+| [賽爾號台服鑽石轉換工具 3.0](https://kazusa777.github.io/goat.html/%E8%B3%BD%E7%88%BE%E8%99%9F%E5%8F%B0%E6%9C%8D%E9%91%BD%E7%9F%B3%E8%BD%89%E6%8F%9B%E5%B7%A5%E5%85%B73.0.html) | 鑽石換算與方案匯出 |
 
 兩個編輯器都支援複製原始碼、手機寬度預覽和下載。離線使用時，請保留同層的 `editor/` 資料夾。
 
@@ -87,13 +101,13 @@
 
 1. 將 HTML 和所需資源放入 `site/` 或其子資料夾。根目錄的 `index.html` 和 `goat.html` 留給建置程式產生。
 2. 將變更推送到 `main`。[Deploy GitHub Pages](https://github.com/kazusa777/goat.html/actions) 會執行 `scripts/build_site.py`，產生 `pages.json`、套用共用分頁圖示 `favicon.svg`，並為缺少浮球的內容頁加入共用導覽。
-3. 部署成功後，開啟網頁目錄確認新頁面。入口頁 `500.html` 和目錄本身 `home.html` 不會列成卡片。
+3. 部署成功後，在桌面、開始選單、網頁目錄和浮球確認新頁面。入口頁 `500.html` 和目錄本身 `home.html` 不會列為桌面捷徑。
 
 **本機預覽**　直接開啟 `site/home.html` 會使用 `site/site-nav.js` 內建的備用清單，不會自動掃描資料夾。新增頁面後若要驗證自動收錄和浮球，請在專案根目錄執行以下指令，並使用尚未存在的預覽資料夾。
 
 ```powershell
 Copy-Item -Recurse site _preview
-Copy-Item README.md _preview
+node scripts/wallpapers.cjs --build _preview
 python scripts/build_site.py _preview
 python -m http.server 8000 --bind 127.0.0.1 --directory _preview
 ```

@@ -6,32 +6,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f5f7">
   <title>網頁目錄</title>
-<link rel="stylesheet" href="./studio.css">
+<link rel="stylesheet" href="./desktop.css">
+<style data-studio></style>
 </head>
 <body class="directory">
-  <main>
-    <header>
-      <div><div class="kicker">GOAT / COLLECTION</div><h1>網頁目錄</h1></div>
-      <div class="directory-search">
+<nav id="shortcuts">
+<button data-action="all"><i class="pc"></i>網頁目錄</button>
+<button data-action="find"><i class="lens"></i>搜尋</button>
+<button data-action="settings"><i class="gear"></i>設定</button>
+<button data-action="about"><i class="info"></i>關於目錄</button>
+</nav>
+<main id="explorer" hidden>
+<header><i class="folder"></i><b>網頁目錄</b><button data-action="min" title="最小化">−</button><button data-action="max" title="最大化">□</button><button data-action="close" title="關閉">×</button></header>
+<div class="menu"><button data-action="all">首頁</button><button data-action="find">搜尋</button><button data-action="view">切換檢視</button><button data-action="settings">設定</button><button data-action="about">關於</button></div>
+<div class="bar"><button data-action="all" title="回到全部網頁">↑</button><div id="address"><i class="folder"></i><span id="locationText">/ 全部</span></div>
+<div class="directory-search">
         <input id="search" type="search" placeholder="搜尋網頁、分類或檔案路徑…" aria-label="搜尋網頁" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions">
         <div id="suggestions" role="listbox" aria-label="搜尋結果" hidden></div>
       </div>
-    </header>
-    <div class="toolbar">
-      <div class="filters" aria-label="網頁分類"></div>
-      <div class="directory-order">
-        <span id="status" aria-live="polite">清單讀取中…</span>
-        <select id="page-order" aria-label="網頁排序">
+    
+<button data-action="view" id="viewMode" title="切換圖示與清單">▦</button></div>
+<div id="workspace"><aside><strong>資料夾</strong><div class="filters" aria-label="網頁分類"></div></aside>
+<article><div id="columns"><span>名稱</span><span>分類</span><span>位置</span></div>
+<section id="pages" aria-label="所有網頁"></section></article></div>
+<div class="status"><span id="status" aria-live="polite"></span>排序　<select id="page-order" aria-label="網頁排序">
           <option value="default">預設順序</option>
           <option value="name">名稱升冪</option>
           <option value="reverse">名稱降冪</option>
           <option value="group">依分類排列</option>
           <option value="path">依檔案路徑</option>
-        </select>
-      </div>
-    </div>
-    <section id="pages" class="grid" aria-label="所有網頁"></section>
-  </main>
-  <script src="./site-nav.js" data-goat-site-nav defer></script>
+        </select></div>
+</main>
+<dialog id="about"><header><i class="info"></i><b>關於網頁目錄</b><button data-action="dismiss" title="關閉">×</button></header>
+<section><i class="pc"></i><h2>GOAT 網頁目錄</h2>選取資料夾篩選網頁，點一下名稱即可開啟。<br>按 Ctrl + F 搜尋，雙擊標題列可切換視窗大小。</section></dialog>
+<dialog id="settings" aria-labelledby="settingsTitle">
+<header><i class="gear"></i><b id="settingsTitle">桌面設定</b><button data-action="dismiss" title="關閉">×</button></header>
+<div class="options">
+<fieldset><legend>網頁主題</legend><div id="desktopThemes"></div></fieldset>
+<fieldset><legend>桌面圖示大小</legend><div id="desktopSizes">
+<button value="28">小</button><button value="34">中</button><button value="40">大</button>
+</div></fieldset>
+<fieldset><legend>桌面背景</legend>
+<label>隨機輪播 <select id="interval">
+<option value="1">每 1 分鐘</option><option value="5" selected>每 5 分鐘</option>
+<option value="10">每 10 分鐘</option><option value="30">每 30 分鐘</option>
+<option value="60">每 60 分鐘</option></select></label>
+<button id="shuffle">隨機播放</button>
+<p id="wallStatus"></p>
+<div id="gallery" aria-label="點選縮圖固定背景"></div>
+</fieldset>
+<div class="done">變更會立即套用<button data-action="dismiss">確定</button></div>
+</div></dialog>
+<div id="startMenu" hidden><header>GOAT / 網頁目錄</header></div>
+<div id="taskbar"><button id="start"><i class="flag"></i>開始</button><button id="task" hidden><i class="folder"></i>網頁目錄</button><time></time></div>
+<script src="./wallpapers.js" defer></script>
+<script src="./desktop.js" defer></script>
+<script src="./site-nav.js" data-goat-site-nav defer></script>
 </body>
 </html>
