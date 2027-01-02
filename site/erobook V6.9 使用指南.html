@@ -1,0 +1,232 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>erobook V6.9 · 使用指南</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4fa;color:#302e42;font:16px/1.85 "Segoe UI","Microsoft JhengHei",sans-serif}div{max-width:1240px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;padding:30px}nav{position:sticky;top:24px;max-height:94vh;overflow:auto;font-size:14px}nav a{display:block;padding:6px 12px;text-decoration:none;border-radius:7px}a{color:#6044a3}nav a:hover{background:#e5dff8}b{display:block;padding:12px;font-size:22px;color:#433570}main{padding:4% 6%;background:white;border-radius:15px;overflow-wrap:anywhere}h1,h2,h3{line-height:1.45}h1{margin-top:0}h2{margin-top:2em;border-top:1px solid #ddd9e7;padding-top:1em;color:#563c91}code{background:#f1eef9;padding:2px 4px;border-radius:4px;font-size:.92em}pre{overflow:auto;background:#28253c;color:#eeeaff;border-radius:10px;padding:16px}pre code{background:none}table{border-collapse:collapse;width:100%;font-size:.94em}td,th{padding:9px;border:1px solid #ddd9e7;text-align:left;vertical-align:top}th,blockquote{background:#eeeafb}blockquote{padding:8px 18px;margin:1em 0;border-left:4px solid #7254ba}tr:nth-child(even){background:#faf9fd}@media(max-width:850px){div{display:block;padding:10px}nav{position:static;max-height:none;margin-bottom:20px}}@media print{nav{display:none}div,main{display:block;padding:0}body{background:white;font-size:10pt}h2,h3{break-after:avoid}tr{break-inside:avoid}pre{white-space:pre-wrap;color:black;background:white}}
+</style><div><nav><b>erobook V6.9</b><a href="erobook V6.9 使用指南.html">使用指南</a><a href="erobook V6.9 README.html">架構 README</a><hr><a href="#s1">01　第一次開啟與建立書櫃</a><a href="#s2">02　找書、整理與重複比對</a><a href="#s3">03　書本詳情與單頁收藏</a><a href="#s4">04　單頁閱讀與縮圖總覽</a><a href="#s5">05　調整介面與閱讀器</a><a href="#s6">06　下載器與本機庫存</a><a href="#s7">07　常見問題</a><a href="#s8">08　備份、搬家與更新</a></nav><main><h1 id="erobook-6.9">erobook V6.9 使用指南</h1>
+<p>Windows 64 位元免安裝版　·　適用版本 6.9.0</p>
+<p><strong>開始使用</strong>　開啟同一資料夾的 <code>erobook V6.9.exe</code>。第一次看不到舊書櫃是正常的，這份乾淨版沒有帶入開發版的個人資料。若希望保留舊資料，請先看第 8 節，再決定是否開始掃描。</p>
+<h2 id="s1">01　第一次開啟與建立書櫃</h2>
+<ol>
+<li>將整個資料夾放在可寫入的磁碟位置。若要建立桌面捷徑，對執行檔按右鍵建立捷徑即可。請讓執行檔、DLL、locales、resources 留在一起。</li>
+<li>第一次使用依初始化畫面新增書櫃。之後可從左上角選單的「工具」進入「管理書櫃」。選一個放有多本作品的上層資料夾，不必逐張匯入圖片。</li>
+<li>按資料夾的實際結構設定每個書櫃的掃描層級，再開始匹配。先用少量作品確認書名與頁數，之後再加入其他位置。</li>
+<li>匹配完成後，從書櫃點封面進入書本詳情，再點下方任一縮圖開始閱讀。程式直接讀取原檔，建立書櫃不會另外複製一套漫畫。</li>
+</ol>
+<p><strong>層級怎麼選？</strong> 假設加入的是 <code>D:\漫畫</code>，可以用下列結構判斷。</p>
+<table>
+<thead>
+<tr>
+<th>作品位置</th>
+<th>掃描範圍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D:\漫畫\第一冊.cbz</code> 或 <code>D:\漫畫\第二冊\001.jpg</code></td>
+<td>只掃描這一層</td>
+</tr>
+<tr>
+<td><code>D:\漫畫\作者甲\第三冊.zip</code></td>
+<td>再掃描一層子資料夾</td>
+</tr>
+<tr>
+<td><code>D:\漫畫\作者甲\系列甲\第四冊.pdf</code></td>
+<td>再掃描兩層子資料夾</td>
+</tr>
+</tbody>
+</table>
+<p>支援圖片資料夾、ZIP、CBZ、RAR、CBR 及 PDF。圖片資料夾以 JPG、PNG、WebP 等常見圖片為主。加密、損毀或格式特殊的檔案可能無法預覽。若某本沒出現，先確認其實際位置與層級，再重新匹配。</p>
+<h2 id="s2">02　找書、整理與重複比對</h2>
+<ul>
+<li><strong>切換書櫃</strong>　打開左側欄可搜尋書櫃名稱，檢查書本數及子書櫃。上方搜尋框用來找作品，書櫃篩選用來縮小搜尋範圍。</li>
+<li><strong>瀏覽</strong>　可切換封面、圖示或清單，使用名稱、日期、頁數或隨機排序。搜尋紀錄可篩選、釘選、逐筆刪除或清空。</li>
+<li><strong>新增作品後</strong>　將作品放進書櫃涵蓋的目錄，選「重新匹配」。外接硬碟離線時先接回，確認磁碟代號正確再掃描。</li>
+<li><strong>重複比對</strong>　工具中選擇要掃描的書櫃。先跑完全重複，找內容相同的圖片。需要比對縮放、重新編碼等情況，再跑相似圖片。相似結果要逐一檢查，封面或空白頁相似不代表整本重複。</li>
+</ul>
+<blockquote>
+<p>移除書櫃配對只影響索引。詳情頁的紅色「刪除」會處理實際作品檔案或資料夾。若只想把某頁從收藏移除，請使用星號或批次管理。</p>
+</blockquote>
+<h2 id="s3">03　書本詳情與單頁收藏</h2>
+<p>左側顯示封面，右側有書名、標籤、日期、頁數和路徑。點作者或標籤可尋找相關作品。兩個重疊方框是複製按鈕，可複製作者名稱或完整路徑。長路徑只在畫面上縮短，停留可看完整文字。</p>
+<p><strong>重新命名</strong>會改變磁碟上的作品名稱。先關閉正在占用該檔案的其他程式。收藏依作品路徑辨識，搬動或改名後可能無法自動對應，重要收藏請事先保留原路徑及頁碼。</p>
+<h3 id="section-3">只看收藏頁</h3>
+<ol>
+<li>閱讀時按左側的 ☆ 或 <code>Ctrl＋D</code>，變成 ★ 代表已收藏。再按一次取消。</li>
+<li>回到詳情頁，按鈕下方會出現收藏縮圖。滑鼠放在縮圖列上滾動可橫向瀏覽，點圖直接閱讀。</li>
+<li>按「只看收藏頁」，再點任一收藏縮圖，閱讀器只在收藏頁之間翻動。假設收藏第 2、18、301 頁，從第 2 頁往後翻會到 18、301，再回到 2。</li>
+<li>閱讀時按 G，再點總覽的星號解除篩選，即可恢復整本閱讀。重新進入書本詳情時預設顯示全部，星號紀錄仍保留。</li>
+</ol>
+<h3 id="section-4">批次整理收藏</h3>
+<ol>
+<li>按「批次管理收藏」。已收藏頁會自動勾選，上方收藏列及下方圖庫同步顯示紫色外框與勾號。</li>
+<li>點選想新增的頁面，也可以取消勾選原本收藏的圖片。能跨頁選取。「全選本頁」只處理目前這批縮圖。</li>
+<li>核對已選數量與「儲存」後方的增減數。例如 <code>+3 / −1</code> 表示新增三頁、取消一頁。按儲存一次套用，按取消則放棄這次變更。</li>
+<li>取消收藏不會刪除原圖。若在限定收藏的閱讀模式移除最後一張，會回到書本詳情。</li>
+</ol>
+<h2 id="s4">04　單頁閱讀與縮圖總覽</h2>
+<p>在圖片或空白處按右鍵可開啟選單。左上角的四格圖示進入總覽。縮放、旋轉、翻轉可以連續點擊，點外側或按 Esc 關閉。左鍵和右鍵都不會拖動原圖。</p>
+<table>
+<thead>
+<tr>
+<th>預設操作</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>滾輪、Page Up／Page Down</td>
+<td>前後翻頁。普通滾輪在縮圖區只捲動清單</td>
+</tr>
+<tr>
+<td>← ／ →</td>
+<td>一般閱讀時翻頁，放大時方向鍵可用於移動圖片</td>
+</tr>
+<tr>
+<td>Home ／ End</td>
+<td>目前閱讀範圍的首尾頁</td>
+</tr>
+<tr>
+<td>Ctrl＋← ／ Ctrl＋→</td>
+<td>切換上一本或下一本</td>
+</tr>
+<tr>
+<td>Ctrl＋滾輪</td>
+<td>單頁以游標位置縮放圖片，總覽調整縮圖大小</td>
+</tr>
+<tr>
+<td>雙擊圖片、滑鼠中鍵</td>
+<td>雙擊切換原始大小與符合視窗，中鍵恢復預設顯示</td>
+</tr>
+<tr>
+<td>G ／ T</td>
+<td>開關圖片總覽／縮圖側欄</td>
+</tr>
+<tr>
+<td>Ctrl＋G</td>
+<td>指定頁碼。只看收藏時輸入收藏序號，例如 2 代表第 2 張收藏</td>
+</tr>
+<tr>
+<td>Ctrl＋D ／ I</td>
+<td>切換當頁收藏／查看格式、大小、解析度和來源</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>切換全螢幕。縮圖欄暫時隱藏，頁碼和返回留在左上角</td>
+</tr>
+<tr>
+<td>Esc ／ Backspace</td>
+<td>Esc 先關閉選單或總覽。單頁閱讀時可返回詳情</td>
+</tr>
+</tbody>
+</table>
+<p><strong>三種星號的差異</strong>　閱讀側欄的星號改變當頁收藏。總覽的星號篩選收藏。下載器的「我的書籤」保存網站連結，與本機圖片收藏分開。</p>
+<p>總覽每 100 頁一組，用下拉選單或左右箭頭換組。第 718 頁在第 8 組。可選等高排列、方格或瀑布流。只看收藏時集中顯示整本書的收藏，分組切換會停用。按縮圖才會跳頁。</p>
+<p>右鍵的「另存圖片」會另存原始圖片資料，PDF 頁面輸出 PNG。旋轉與翻轉只改變畫面。已有同名檔時請改用新名稱。壓縮檔和 PDF 的檔案位置會指向外層檔案。</p>
+<h2 id="s5">05　調整介面與閱讀器</h2>
+<p>主選單 → 設定可切換繁體中文、簡體中文、英文及日文。選擇後當頁與底部提示立即預覽，按「儲存」才會保留。可設定預設／現代主題、深淺色、減少動畫、視窗大小、介面縮放與啟動畫面。尚未建立索引時會先進入初始化。</p>
+<table>
+<thead>
+<tr>
+<th>閱讀器設定</th>
+<th>乾淨版預設與用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>縮圖側欄、位置、寬度</td>
+<td>開啟、左側、120 px。拖曳側欄邊界可調至 80～280 px。開關只覆蓋畫面，原圖不移動</td>
+</tr>
+<tr>
+<td>跟隨目前頁、顯示檔名、顯示頁碼</td>
+<td>三項皆開啟。翻頁時自動捲到目前縮圖</td>
+</tr>
+<tr>
+<td>總覽排列、縮圖大小、記住大小</td>
+<td>等高排列、160 px、開啟。與側欄寬度分開設定</td>
+</tr>
+<tr>
+<td>開啟圖片時的大小</td>
+<td>符合視窗，也可選符合寬度、符合高度或原始大小</td>
+</tr>
+<tr>
+<td>Ctrl＋滾輪、縮放幅度、以游標為中心</td>
+<td>開啟、10%、開啟。只影響閱讀器內容</td>
+</tr>
+<tr>
+<td>翻頁保留縮放</td>
+<td>關閉。想在連續翻頁時維持倍率可打開</td>
+</tr>
+<tr>
+<td>顯示進度列、滑過預覽</td>
+<td>進度列預設關閉。開啟後滑過可預覽，拖放可跳頁</td>
+</tr>
+<tr>
+<td>自動隱藏工具列、游標</td>
+<td>兩項皆開啟。移動滑鼠重新顯示</td>
+</tr>
+</tbody>
+</table>
+<p>閱讀時也能按右鍵 → 閱讀器設定。從「設定快捷鍵」修改按鍵。若看不見底部齒輪，可直接使用右鍵。設定中的「顯示命令列訊息」預設關閉。勾選並儲存後會開啟黑色 CMD 視窗，之後隨程式啟動。取消勾選並儲存或離開程式會關閉該視窗。新書庫預設視窗大小為 1920 × 1080，主題色為深紫色 #270C26。</p>
+<h2 id="s6">06　下載器與本機庫存</h2>
+<p>使用有權存取及保存的作品。開啟側邊欄 → 工具 → 漫畫下載器。首次使用先確認下載器設定內的輸出位置、剩餘空間和登入狀態。</p>
+<ol>
+<li>選擇 WNACG 或 E-Hentai。可由搜尋、更新列表、排行、書籤或作品網址進入詳情。W 站排行有今日、本週、本月及今年選項。</li>
+<li>可直接下載，或先添加到待下載清單。批次添加時每行填一個 W 站作品 ID、W 站作品網址或 E 站圖庫網址。搜尋結果網址適合存書籤。</li>
+<li>W 站方法 1 為預設流程，方法 2 使用 Comic-Looms。切換只影響新建任務。E 站有獨立流程，可在支援的詳情頁選擇範圍。遇重複提示先核對作品和頁數。</li>
+<li>從待下載開始任務，在未完成清單檢查進度。兩站可同時工作。確認已完成項目的實際檔案及頁數後，再清除紀錄。</li>
+<li>預設輸出圖片，可分站開啟 ZIP。從本機庫存可將支援的作品匯出 CBZ 或 PDF。若要在書櫃顯示，請將實際輸出目錄納入書櫃並重新匹配。</li>
+<li>「我的書籤」保存網址。「我的書架」涉及網站帳戶，可能需要重新登入。網站要求驗證時請使用正常登入流程。若持續出現 403，先停止重試並確認站點與網路狀態。</li>
+</ol>
+<h2 id="s7">07　常見問題</h2>
+<table>
+<thead>
+<tr>
+<th>現象</th>
+<th>優先檢查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>點程式沒有出現新視窗</td>
+<td>查看是否已有同一份程式在執行，並確認資料夾可寫、檔案完整</td>
+</tr>
+<tr>
+<td>書櫃空白或頁數不符</td>
+<td>檢查根目錄、層級、外接磁碟、檔案格式及權限，再重新匹配</td>
+</tr>
+<tr>
+<td>只在少數頁之間循環</td>
+<td>按 G 檢查星號篩選，或返回詳情從全部頁面進入</td>
+</tr>
+<tr>
+<td>找不到側欄</td>
+<td>先退出全螢幕，再按 T。全螢幕會暫時隱藏縮圖</td>
+</tr>
+<tr>
+<td>縮圖看來較模糊</td>
+<td>縮圖是預覽。點入閱讀並切至原始大小確認原圖</td>
+</tr>
+<tr>
+<td>下載完成但書櫃沒看到</td>
+<td>從已完成項目開啟實際位置，核對書櫃掃描範圍</td>
+</tr>
+<tr>
+<td>無法保存設定或下載</td>
+<td>檢查程式所在目錄及輸出目錄的寫入權限、磁碟空間與檔案占用</td>
+</tr>
+<tr>
+<td>需要回報問題</td>
+<td>記錄版本、主題、檔案格式、頁碼、步驟及錯誤文字。分享前遮蔽本機路徑與帳戶資訊</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s8">08　備份、搬家與更新</h2>
+<p><strong>備份前請先結束下載並完整關閉程式。</strong> 將以下資料各自複製到備份位置，保留日期。SQLite 資料庫若有同名附屬檔，請連同所在目錄一起複製。</p>
+<ul>
+<li><code>LibraryData</code>　書櫃、設定、搜尋紀錄、單頁收藏、瀏覽工作階段及快取。</li>
+<li><code>data</code>　下載器設定、網站書籤、下載索引及日誌。若只備份網站書籤，可另外保存 <code>data\bookmarks.json</code>。</li>
+<li><code>output</code> 或自訂輸出資料夾　實際下載的作品。另行備份所有外部書櫃的原始檔案。<strong>只有索引無法還原漫畫。</strong></li>
+</ul>
+<p>搬到新版時，保留舊版，先在新位置放完整程式，再於兩邊都關閉的狀態下複製上述資料。已有同名資料前先備份，避免覆蓋。先核對幾本書、收藏、書籤及輸出路徑，再決定是否停用舊版。磁碟代號或路徑變更時可能需要重新配對，登入狀態也可能需要重新建立。</p>
+<p>若要分享乾淨版，請保留一份從未開啟的原始副本。使用過的資料夾可能含 Cookie、登入工作階段、本機路徑及閱讀內容，即使沒有下載漫畫也不適合直接分享。</p>
+<p><a href="erobook V6.9 README.html">查看程式架構與維護說明</a></p>
+</main></div></html>
