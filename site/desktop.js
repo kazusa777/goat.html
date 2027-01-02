@@ -128,11 +128,11 @@
    for(const link of document.querySelectorAll('#shortcuts a')){
      const name=link.title;
      const icon=document.createElement('i');
-     icon.className=[[/圖片集/,'photo'],[/山羊|綿羊/,'tree'],[/Windows/,'apps'],[/流程圖/,'notes'],[/股票|科技股/,'chart'],[/影片/,'film'],[/鑽石/,'gem'],[/HTML/,'code'],[/Markdown/,'doc'],[/圖鑑/,'lens']].find(([re])=>re.test(name))?.[1]||
+     icon.className=[[/\.md$/i,'markdown'],[/圖片集/,'photo'],[/山羊|綿羊/,'tree'],[/Windows/,'apps'],[/流程圖/,'notes'],[/股票|科技股/,'chart'],[/影片/,'film'],[/鑽石/,'gem'],[/HTML/,'code'],[/Markdown/,'doc'],[/圖鑑/,'lens']].find(([re])=>re.test(name))?.[1]||
        ({'遊戲':'game','工具':'gear','山羊圖鑑':'info','Windows':'pc','流程圖':'folder'})[link.dataset.group]||'doc';
      icons.set(link.href,icon.className);
      const label=document.createElement('span');
-     label.textContent=name.replace('賽爾號台服鑽石轉換工具','鑽石轉換').replace('常用 Windows 批次檔 (.bat) 腳本介紹','Windows 批次檔').replace('常用 Windows 軟體介紹','Windows 軟體').replace('專案架構與完整流程圖','架構流程圖 ').replace('3-6個月台美科技股整合報告','台美科技股報告 ');
+     label.textContent=name.replace(/^erobook (V[0-9.]+ .+\.md)$/i,'$1').replace('賽爾號台服鑽石轉換工具','鑽石轉換').replace('常用 Windows 批次檔 (.bat) 腳本介紹','Windows 批次檔').replace('常用 Windows 軟體介紹','Windows 軟體').replace('專案架構與完整流程圖','架構流程圖 ').replace('3-6個月台美科技股整合報告','台美科技股報告 ');
      link.append(icon,label);
      menu.append(link.cloneNode(true));
    }

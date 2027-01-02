@@ -266,6 +266,7 @@
   new ResizeObserver(position).observe(panel);
   position();
   function category(path) {
+    if(/\.md\.reader\.html$/i.test(path)&&!path.includes('/'))return 'Markdown';
     if(path.startsWith('西洋棋/')) return '遊戲';
     if(path.startsWith('html/')) return '山羊圖鑑';
     if(path.includes('/')) return path.split('/')[0];
@@ -288,7 +289,7 @@
   }
   function start(paths,external) {
     const pages=paths.map(path=>({
-      path, group:category(path), name:names[path] || path.split('/').pop().replace(/\.html?$/i,''),
+      path, group:category(path), name:names[path] || path.split('/').pop().replace(/(?:\.reader)?\.html?$/i,''),
       url:new URL(path.split('/').map(encodeURIComponent).join('/'),root)
     })).sort((a,b)=>a.path.localeCompare(b.path,'zh-Hant'));
     for(const item of external){
@@ -430,7 +431,7 @@
         card.innerHTML='<footer></footer><span class="page-title"></span><span class="page-path"></span>';
         card.children[0].textContent=page.group;
         card.children[1].textContent=page.name;
-        card.children[2].textContent=page.path.replace(/^https?:\/\//,'');
+        card.children[2].textContent=page.path.replace(/(\.md)\.reader\.html$/i,'$1').replace(/^https?:\/\//,'');
         list.append(card);
       }
       list.dispatchEvent(new CustomEvent('directory-render',{detail:filter}));
@@ -440,7 +441,16 @@
     render();
   }
   async function loadList(file,backup){
-    if(location.protocol==='file:') return backup;
+    if(location.protocol==='file:'){
+      if(file!=='pages.json')return backup;
+      return new Promise(resolve=>{
+        const script=document.createElement('script');
+        script.src=new URL('local-pages.js',root);
+        script.onload=()=>resolve(window.goatLocalPages||backup);
+        script.onerror=()=>resolve(backup);
+        document.head.append(script);
+      });
+    }
     try {
       const response=await fetch(new URL(file,root),{cache:'no-cache'});
       if(response.ok){

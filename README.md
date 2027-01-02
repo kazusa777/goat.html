@@ -42,6 +42,15 @@
 - 預設庫存包含南亞科（2408）1,000 股，每股成本 363 元。這筆資料隨網頁公開，並非券商帳戶同步結果。
 - 自行修改的持股、成本和 Worker 設定儲存在目前瀏覽器，換裝置不會自動同步。
 
+## Markdown 文件
+
+從桌面、開始選單、網頁目錄或浮球點選帶有 .md 副檔名的捷徑，即可閱讀文件。閱讀頁支援表格、圖片、程式碼和連結，也可點選「下載原檔」。同名的 HTML 版本會保留獨立捷徑。
+
+- [erobook V6.5 README.md](https://kazusa.loc.cc/erobook%20V6.5%20README.md.reader.html)
+- [erobook V6.5 使用指南.md](https://kazusa.loc.cc/erobook%20V6.5%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.md.reader.html)
+- [erobook V6.9 README.md](https://kazusa.loc.cc/erobook%20V6.9%20README.md.reader.html)
+- [erobook V6.9 使用指南.md](https://kazusa.loc.cc/erobook%20V6.9%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.md.reader.html)
+
 ## 流程圖
 
 - **erobook** [V6.0](https://kazusa777.github.io/goat.html/erobook%20V6.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html) · [V5.0](https://kazusa777.github.io/goat.html/erobook%20V5.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html) · [V4.0](https://kazusa777.github.io/goat.html/erobook%20V4.0%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E5%9C%96.html)
@@ -72,13 +81,14 @@
 
 ## 網頁如何自動分類
 
-首頁和浮球共用分類規則。建置時會掃描 `site/` 下的 HTML 檔案，分類時優先使用第一層資料夾名稱。例如 `site/遊戲/棋類/象棋.html` 會歸入「遊戲」。新增分類時，將 HTML 放進同名資料夾即可，空資料夾不會顯示。
+首頁和浮球共用分類規則。建置時會掃描 `site/` 下的 HTML 和 Markdown 檔案，分類時優先使用第一層資料夾名稱。例如 `site/遊戲/棋類/象棋.html` 會歸入「遊戲」。新增分類時，將 HTML 或 Markdown 放進同名資料夾即可，空資料夾不會顯示。
 
 | 檔案位置或命名 | 顯示分類 |
 | --- | --- |
 | `site/西洋棋/` 下的頁面 | 遊戲 |
 | `site/html/` 下的頁面 | 山羊圖鑑 |
 | 其他子資料夾下的頁面 | `site/` 下第一層資料夾的名稱 |
+| 直接放在 `site/` 的 `.md` 文件（優先於檔名規則） | Markdown |
 | 直接放在 `site/`，檔名含「流程圖」或以 `erobook` 開頭 | 流程圖 |
 | 直接放在 `site/`，檔名以「賽爾號」、「影片」、「股票」、「HTML編輯器」或「Markdown編輯器」開頭 | 工具 |
 | 直接放在 `site/`，檔名以「常用」開頭 | Windows |
@@ -88,15 +98,16 @@
 
 ## 新增網頁與部署
 
-1. 將 HTML 和所需資源放入 `site/` 或其子資料夾。根目錄的 `index.html` 和 `goat.html` 留給建置程式產生。
-2. 將變更推送到 `main`。[Deploy GitHub Pages](https://github.com/kazusa777/goat.html/actions) 會執行 `scripts/build_site.py`，產生 `pages.json`、套用共用分頁圖示 `favicon.svg`，並為缺少浮球的內容頁加入共用導覽。
+1. 將 HTML、Markdown（`.md`）和所需資源放入 `site/` 或其子資料夾。根目錄的 `index.html` 和 `goat.html` 留給建置程式產生。
+2. 將變更推送到 `main`。[Deploy GitHub Pages](https://github.com/kazusa777/goat.html/actions) 會先執行 `scripts/markdown.cjs`，為每份文件產生 `.md.reader.html` 閱讀頁，再執行 `scripts/build_site.py`，產生 `pages.json`、套用共用分頁圖示 `favicon.svg`，並為缺少浮球的內容頁加入共用導覽。
 3. 部署成功後，在桌面、開始選單、網頁目錄和浮球確認新頁面。入口頁 `500.html` 和目錄本身 `home.html` 不會列為桌面捷徑。
 
-**本機預覽**　直接開啟 `site/home.html` 會使用 `site/site-nav.js` 內建的備用清單，不會自動掃描資料夾。新增頁面後若要驗證自動收錄和浮球，請在專案根目錄執行以下指令，並使用尚未存在的預覽資料夾。
+**本機預覽**　在專案根目錄執行 `node scripts/markdown.cjs`，再開啟 `site/home.html`。每次增刪、改名或修改文件後請重新執行。Windows 的「啟動桌面與桌布同步.cmd」也會在啟動時更新一次。產生的閱讀頁與 `site/local-pages.js` 不需提交。新增頁面後若要驗證自動收錄和浮球，請在專案根目錄執行以下指令，並使用尚未存在的預覽資料夾。
 
 ```powershell
 Copy-Item -Recurse site _preview
 node scripts/wallpapers.cjs --build _preview
+node scripts/markdown.cjs _preview
 python scripts/build_site.py _preview
 python -m http.server 8000 --bind 127.0.0.1 --directory _preview
 ```

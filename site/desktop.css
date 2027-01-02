@@ -146,3 +146,5 @@ body.photo:before{filter:none}
 #gallery [aria-pressed=true]{outline:2px solid var(--blue)}
 #wallStatus{font-size:13px;margin:10px 0}
 #shuffle{margin-left:6px}
+
+i.markdown{background-image:url("markdown.svg")}

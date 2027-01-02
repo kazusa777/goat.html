@@ -25,6 +25,7 @@ jobs:
         run: |
           mkdir _site
           git archive HEAD:site | tar -x -C _site
+          node scripts/markdown.cjs _site
           cp README.md _site/
           node scripts/wallpapers.cjs --build _site
           python3 scripts/build_site.py _site
